@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<head>
+    <title>Bảng Vàng Khách Hàng - NovaTech</title>
+    <meta name="description" content="Bảng xếp hạng vinh danh khách hàng thân thiết mua sắm nhiều nhất tại NovaTech.">
+    <style>
+        .clickable-row {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .clickable-row:hover {
+            background-color: rgba(0, 242, 254, 0.08) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .clickable-card {
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+        .clickable-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 242, 254, 0.15) !important;
+        }
+        /* Custom scrollbar for modal table */
+        .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-body::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+<th:block layout:fragment="content">
+    <div class="container-fluid pt-5">
+        <div class="text-center mb-5">
+            <h2 class="section-title px-5"><span class="px-2">Bảng Vàng Vinh Danh</span></h2>
+            <p class="text-muted mt-2">Tri ân những khách hàng thân thiết có đóng góp lớn nhất cho NovaTech. Nhấp vào khách hàng để xem chi tiết lịch sử mua sắm.</p>
+        </div>
+
+        <div class="row px-xl-5 justify-content-center">
+            <div class="col-lg-10">
+                <!-- Top 3 Podium Cards -->
+                <div class="row mb-5 text-center justify-content-center align-items-end">
+                    
+                    <!-- Top 2 (Silver) -->
+                    <div th:if="${top2 != null}" class="col-md-4 mb-4 mb-md-0 order-2 order-md-1">
+                        <div class="card border-0 py-4 px-3 clickable-card" 
+                             th:data-id="${top2['id']}" 
+                             th:data-name="${top2['full_name']}" 
+                             onclick="openPurchasesModal(this.getAttribute('data-id'), this.getAttribute('data-name'))"
+                             style="background: rgba(30, 30, 38, 0.5); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05) !important; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);">
+                            <div class="d-inline-block mx-auto mb-3 position-relative" style="width: 80px; height: 80px;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white font-weight-bold" style="width: 80px; height: 80px; background: linear-gradient(135deg, #bdc3c7, #2c3e50); font-size: 28px; border: 3px solid #bdc3c7;">
+                                    <span th:text="${top2['avatar_letter']}">T</span>
+                                </div>
+                                <span class="position-absolute d-flex align-items-center justify-content-center" style="bottom: -10px; right: -5px; width: 30px; height: 30px; background: #bdc3c7; border-radius: 50%; color: #1a1a24; font-weight: bold; border: 2px solid #1a1a24;">2</span>
+                            </div>
+                            <h5 class="text-white font-weight-bold mb-1" th:text="${top2['full_name']}">Họ Tên</h5>
+                            <span class="badge badge-secondary px-3 py-1 mb-3" style="font-size: 11px;">VIP VÀNG</span>
+                            <p class="text-primary font-weight-bold mb-1" th:text="${top2['formatted_spent']}">0 đ</p>
+                            <small class="text-muted" th:text="${top2['total_orders']} + ' đơn hàng'">0 đơn hàng</small>
+                        </div>
+                    </div>
+
+                    <!-- Top 1 (Gold) -->
+                    <div th:if="${top1 != null}" class="col-md-4 mb-4 mb-md-0 order-1 order-md-2" style="transform: scale(1.08); z-index: 2;">
+                        <div class="card border-0 py-5 px-3 clickable-card" 
+                             th:data-id="${top1['id']}" 
+                             th:data-name="${top1['full_name']}" 
+                             onclick="openPurchasesModal(this.getAttribute('data-id'), this.getAttribute('data-name'))"
+                             style="background: rgba(30, 30, 38, 0.8); border-radius: 20px; border: 2px solid #ffd700 !important; box-shadow: 0 15px 35px 0 rgba(255, 215, 0, 0.15);">
+                            <!-- Crown icon -->
+                            <div class="text-warning mb-2" style="font-size: 24px;"><i class="fas fa-crown"></i></div>
+                            <div class="d-inline-block mx-auto mb-3 position-relative" style="width: 90px; height: 90px;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white font-weight-bold" style="width: 90px; height: 90px; background: linear-gradient(135deg, #f1c40f, #f39c12); font-size: 32px; border: 3px solid #ffd700;">
+                                    <span th:text="${top1['avatar_letter']}">N</span>
+                                </div>
+                                <span class="position-absolute d-flex align-items-center justify-content-center" style="bottom: -5px; right: -5px; width: 34px; height: 34px; background: #ffd700; border-radius: 50%; color: #1a1a24; font-weight: bold; border: 2px solid #1a1a24; font-size: 16px;">1</span>
+                            </div>
+                            <h4 class="text-white font-weight-bold mb-1" th:text="${top1['full_name']}">Họ Tên</h4>
+                            <span class="badge badge-warning px-3 py-1 mb-3" style="font-size: 11px; background-color: #ffd700; color: #111;">VIP KIM CƯƠNG</span>
+                            <p class="text-primary font-weight-bold mb-1" style="font-size: 18px;" th:text="${top1['formatted_spent']}">0 đ</p>
+                            <small class="text-muted" th:text="${top1['total_orders']} + ' đơn hàng'">0 đơn hàng</small>
+                        </div>
+                    </div>
+
+                    <!-- Top 3 (Bronze) -->
+                    <div th:if="${top3 != null}" class="col-md-4 mb-4 mb-md-0 order-3">
+                        <div class="card border-0 py-4 px-3 clickable-card" 
+                             th:data-id="${top3['id']}" 
+                             th:data-name="${top3['full_name']}" 
+                             onclick="openPurchasesModal(this.getAttribute('data-id'), this.getAttribute('data-name'))"
+                             style="background: rgba(30, 30, 38, 0.5); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05) !important; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);">
+                            <div class="d-inline-block mx-auto mb-3 position-relative" style="width: 80px; height: 80px;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white font-weight-bold" style="width: 80px; height: 80px; background: linear-gradient(135deg, #d35400, #e67e22); font-size: 28px; border: 3px solid #d35400;">
+                                    <span th:text="${top3['avatar_letter']}">L</span>
+                                </div>
+                                <span class="position-absolute d-flex align-items-center justify-content-center" style="bottom: -10px; right: -5px; width: 30px; height: 30px; background: #d35400; border-radius: 50%; color: #1a1a24; font-weight: bold; border: 2px solid #1a1a24;">3</span>
+                            </div>
+                            <h5 class="text-white font-weight-bold mb-1" th:text="${top3['full_name']}">Họ Tên</h5>
+                            <span class="badge badge-info px-3 py-1 mb-3" style="font-size: 11px; background-color: #d35400;">VIP BẠC</span>
+                            <p class="text-primary font-weight-bold mb-1" th:text="${top3['formatted_spent']}">0 đ</p>
+                            <small class="text-muted" th:text="${top3['total_orders']} + ' đơn hàng'">0 đơn hàng</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Leaderboard Table -->
+                <div class="card border-0 mb-5" style="background: rgba(20, 20, 26, 0.6); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05) !important;">
+                    <div class="card-header bg-transparent border-bottom border-secondary py-4 px-4 d-flex justify-content-between align-items-center">
+                        <h4 class="text-white font-weight-bold m-0"><i class="fas fa-list-ol mr-2 text-primary"></i>Danh sách xếp hạng</h4>
+                        <span class="text-muted" th:text="'Tổng cộng ' + ${rankings.size()} + ' thành viên'">0 thành viên</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped m-0" style="background: transparent;">
+                                <thead>
+                                    <tr class="text-primary" style="font-weight: 700; border-bottom: 2px solid rgba(255, 255, 255, 0.05);">
+                                        <th class="py-3 px-4 text-center" style="width: 80px;">Hạng</th>
+                                        <th class="py-3 px-3">Khách hàng</th>
+                                        <th class="py-3 px-3">Liên hệ</th>
+                                        <th class="py-3 px-3 text-center">Số đơn hàng</th>
+                                        <th class="py-3 px-4 text-right">Tổng chi tiêu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="rank, iter : ${rankings}" class="clickable-row"
+                                        th:data-id="${rank['id']}" 
+                                        th:data-name="${rank['full_name']}" 
+                                        onclick="openPurchasesModal(this.getAttribute('data-id'), this.getAttribute('data-name'))"
+                                        style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background-color 0.2s;">
+                                        <!-- Rank number/medal -->
+                                        <td class="py-3 px-4 text-center align-middle">
+                                            <span th:if="${iter.index == 0}" class="text-warning" style="font-size: 20px;"><i class="fas fa-medal"></i></span>
+                                            <span th:if="${iter.index == 1}" class="text-secondary" style="font-size: 20px;"><i class="fas fa-medal"></i></span>
+                                            <span th:if="${iter.index == 2}" class="text-muted" style="font-size: 20px;"><i class="fas fa-medal"></i></span>
+                                            <span th:if="${iter.index > 2}" class="font-weight-bold" th:text="${iter.index + 1}">4</span>
+                                        </td>
+                                        <!-- Customer Info -->
+                                        <td class="py-3 px-3 align-middle">
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white font-weight-bold mr-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, #00f2fe, #4facfe); font-size: 16px;">
+                                                    <span th:text="${rank['avatar_letter']}">U</span>
+                                                </div>
+                                                <div>
+                                                    <h6 class="text-white font-weight-bold mb-0" th:text="${rank['full_name']}">Họ Tên</h6>
+                                                    <!-- Dynamic tag -->
+                                                    <span th:if="${rank['total_spent'] >= 100000000}" class="badge badge-warning" style="font-size: 9px;">KIM CƯƠNG</span>
+                                                    <span th:if="${rank['total_spent'] >= 50000000 && rank['total_spent'] < 100000000}" class="badge badge-secondary" style="font-size: 9px;">VÀNG</span>
+                                                    <span th:if="${rank['total_spent'] < 50000000}" class="badge badge-info" style="font-size: 9px;">BẠC</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <!-- Contact -->
+                                        <td class="py-3 px-3 align-middle">
+                                            <div class="text-muted" style="font-size: 13px;">
+                                                <div><i class="fas fa-envelope mr-1 text-primary"></i> <span th:text="${rank['email']}">email@example.com</span></div>
+                                                <div><i class="fas fa-phone mr-1 text-primary"></i> <span th:text="${rank['phone']}">0900000000</span></div>
+                                            </div>
+                                        </td>
+                                        <!-- Orders count -->
+                                        <td class="py-3 px-3 text-center align-middle font-weight-medium" th:text="${rank['total_orders']}">0</td>
+                                        <!-- Total spending -->
+                                        <td class="py-3 px-4 text-right align-middle text-primary font-weight-bold" style="font-size: 16px;" th:text="${rank['formatted_spent']}">0 đ</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchases History Modal -->
+    <div class="modal fade" id="purchasesModal" tabindex="-1" role="dialog" aria-labelledby="purchasesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content text-white" style="background: #15151f; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 40px rgba(0,0,0,0.6);">
+                <div class="modal-header border-secondary py-3 px-4">
+                    <h5 class="modal-title font-weight-bold text-primary" id="purchasesModalLabel">
+                        <i class="fas fa-shopping-bag mr-2"></i>Chi Tiết Mua Hàng
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="outline: none;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-4" style="max-height: 480px; overflow-y: auto;">
+                    <!-- Loading Spinner -->
+                    <div id="modalLoading" class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="sr-only">Đang tải...</span>
+                        </div>
+                        <p class="text-muted mt-3">Đang truy xuất lịch sử mua hàng...</p>
+                    </div>
+
+                    <!-- Content Table (hidden initially) -->
+                    <div id="modalContent" style="display: none;">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-striped m-0" style="background: transparent;">
+                                <thead>
+                                    <tr class="text-primary" style="font-weight: 600; border-bottom: 2px solid rgba(255, 255, 255, 0.05); font-size: 13px;">
+                                        <th class="py-2 px-2" style="width: 70px;">Hình ảnh</th>
+                                        <th class="py-2 px-3">Sản phẩm</th>
+                                        <th class="py-2 px-2 text-center">SL</th>
+                                        <th class="py-2 px-3 text-right">Đơn giá</th>
+                                        <th class="py-2 px-3 text-right">Thành tiền</th>
+                                        <th class="py-2 px-3 text-right">Thời gian</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="purchasesTableBody">
+                                    <!-- Dynamic rows inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="modalEmpty" class="text-center py-5" style="display: none;">
+                        <i class="fas fa-box-open text-muted fa-3x mb-3"></i>
+                        <h6 class="text-white">Khách hàng chưa hoàn thành đơn hàng nào tại cửa hàng.</h6>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 py-3 px-4">
+                    <button type="button" class="btn btn-secondary px-4 rounded" data-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript to Handle Modal Loading -->
+    <script>
+        function openPurchasesModal(customerId, customerName) {
+            // Set header title
+            document.getElementById('purchasesModalLabel').innerHTML = `<i class="fas fa-shopping-bag mr-2"></i>Sản phẩm đã mua - ${customerName}`;
+            
+            // Show modal and show loading spinner
+            $('#purchasesModal').modal('show');
+            document.getElementById('modalLoading').style.display = 'block';
+            document.getElementById('modalContent').style.display = 'none';
+            document.getElementById('modalEmpty').style.display = 'none';
+
+            // Fetch customer purchases data via AJAX
+            fetch('/api/xep-hang/khach-hang/' + customerId + '/mua-gi')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('modalLoading').style.display = 'none';
+                    if (data && data.length > 0) {
+                        const tableBody = document.getElementById('purchasesTableBody');
+                        tableBody.innerHTML = ''; // clear previous rows
+                        
+                        data.forEach(item => {
+                            const imgPath = item.image.startsWith('/') ? item.image : '/' + item.image;
+                            
+                            const row = `
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                    <td class="py-2 px-2 align-middle">
+                                        <img src="${imgPath}" alt="" class="img-fluid rounded" style="width: 50px; height: 50px; object-fit: contain; background: rgba(255,255,255,0.05); padding: 2px;">
+                                    </td>
+                                    <td class="py-2 px-3 align-middle font-weight-bold" style="font-size: 13px;">${item.name}</td>
+                                    <td class="py-2 px-2 align-middle text-center">${item.quantity}</td>
+                                    <td class="py-2 px-3 align-middle text-right text-muted">${item.formatted_price}</td>
+                                    <td class="py-2 px-3 align-middle text-right text-primary font-weight-bold">${item.formatted_total}</td>
+                                    <td class="py-2 px-3 align-middle text-right text-muted" style="font-size: 12px;">${item.order_date}</td>
+                                </tr>
+                            `;
+                            tableBody.insertAdjacentHTML('beforeend', row);
+                        });
+                        
+                        document.getElementById('modalContent').style.display = 'block';
+                    } else {
+                        document.getElementById('modalEmpty').style.display = 'block';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error fetching purchases:', err);
+                    document.getElementById('modalLoading').style.display = 'none';
+                    document.getElementById('modalEmpty').style.display = 'block';
+                    document.getElementById('modalEmpty').innerHTML = '<i class="fas fa-exclamation-triangle text-danger fa-3x mb-3"></i><h6>Đã xảy ra lỗi khi tải dữ liệu. Vui lòng thử lại sau.</h6>';
+                });
+        }
+    </script>
+</th:block>
+</body>
+</html>

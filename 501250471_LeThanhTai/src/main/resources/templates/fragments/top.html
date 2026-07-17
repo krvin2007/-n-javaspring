@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+<body>
+<th:block th:fragment="top">
+    <!-- Topbar Start -->
+    <div class="container-fluid">
+        <div class="row bg-secondary py-2 px-xl-5">
+            <div class="col-lg-7 d-none d-lg-block">
+                <div class="d-inline-flex align-items-center flex-wrap">
+                    <span class="text-muted mr-3"><i class="fa fa-map-marker-alt text-primary mr-1"></i>Cao Đẳng CNTT TP.HCM - 12D Trịnh Đình Thảo, Tân Phú</span>
+                    <span class="text-muted mr-3"><i class="fa fa-envelope text-primary mr-1"></i>501250471@stu.itc.edu.vn</span>
+                    <span class="text-muted"><i class="fa fa-phone-alt text-primary mr-1"></i>0397062429</span>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center text-lg-right">
+                <div class="d-inline-flex align-items-center">
+                    <a class="text-muted px-2" href="" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a class="text-muted px-2" href="" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a class="text-muted px-2" href="" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a class="text-muted pl-2" href="" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-center py-3 px-xl-5">
+            <div class="col-lg-3 d-none d-lg-block">
+                <a th:href="@{/}" class="text-decoration-none">
+                    <h1 class="m-0 display-5 font-weight-semi-bold">
+                        <span class="text-primary font-weight-bold border px-3 mr-1">N</span>ovaTech
+                    </h1>
+                </a>
+            </div>
+            <div class="col-lg-6 col-6 text-left">
+                <form th:action="@{/search}" method="get">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="q" th:value="${slug == 'search' ? search : ''}" placeholder="Tìm kiếm sản phẩm công nghệ...">
+                        <div class="input-group-append">
+                            <button type="submit" class="input-group-text bg-transparent text-primary border-0" style="cursor: pointer;">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-3 col-6 text-right">
+                <a href="" class="btn border">
+                    <i class="fas fa-heart text-primary"></i>
+                    <span class="badge">0</span>
+                </a>
+                <a th:href="@{/gio-hang}" class="btn border">
+                    <i class="fas fa-shopping-cart text-primary"></i>
+                    <span class="badge" th:text="${cartCount}">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid mb-5">
+        <div class="row border-top px-xl-5">
+            <div class="col-lg-3 d-none d-lg-block">
+                <a class="btn shadow-none d-flex align-items-center justify-content-between cat-menu-header w-100" data-toggle="collapse" href="#navbar-vertical" style="height: 65px; margin-top: -1px; padding: 0 30px;">
+                    <h6 class="m-0 font-weight-bold">Danh mục thiết bị</h6>
+                    <i class="fa fa-angle-down"></i>
+                </a>
+                <nav th:classappend="${isHome == true} ? 'show' : ''" class="collapse navbar navbar-vertical navbar-light align-items-start p-0 border border-top-0 border-bottom-0" id="navbar-vertical" style="z-index: 99; position: relative;">
+                    <style>
+                        .custom-dropdown-item:hover {
+                            background-color: rgba(0, 242, 254, 0.08) !important;
+                            color: #00f2fe !important;
+                        }
+                        .navbar-vertical .dropdown-toggle::after {
+                            display: none !important;
+                        }
+                    </style>
+                    <div class="navbar-nav w-100 overflow-hidden" style="height: 410px">
+                        <a th:each="i : ${categories}" th:href="@{'/danh-muc/'+${i.url}}" class="nav-item nav-link" th:classappend="${slug == i.url} ? 'active'" th:text="${i.url == 'gaming' ? 'Gaming Gear' : (i.url == 'am-thanh' ? 'Tai nghe' : i.name)}">Danh mục</a>
+                    </div>
+                </nav>
+            </div>
+            <div class="col-lg-9">
+                <nav class="navbar navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-0" style="z-index: 99; position: relative;">
+                    <a th:href="@{/}" class="text-decoration-none d-block d-lg-none">
+                        <h1 class="m-0 display-5 font-weight-semi-bold">
+                            <span class="text-primary font-weight-bold border px-3 mr-1">N</span>ovaTech
+                        </h1>
+                    </a>
+                    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                        <div class="navbar-nav mr-auto py-0">
+                            <a th:href="@{/}" class="nav-item nav-link" th:classappend="${isHome == true} ? 'active'">Trang chủ</a>
+                            <a th:href="@{/xep-hang}" class="nav-item nav-link" th:classappend="${isRankings == true} ? 'active'">Bảng vinh danh</a>
+                            <th:block th:each="i : ${categories}">
+                                <!-- Các danh mục thường -->
+                                <a th:if="${i.url != 'gaming' && i.url != 'am-thanh' && i.url != 'laptop' && i.url != 'dien-thoai'}" th:href="@{'/danh-muc/'+${i.url}}" class="nav-item nav-link" th:classappend="${slug == i.url} ? 'active'" th:text="${i.name}">Danh mục</a>
+                                
+                                <!-- Danh mục Gaming Gear có dropdown -->
+                                <div th:if="${i.url == 'gaming'}" class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" th:classappend="${slug == i.url} ? 'active'">Gaming Gear</a>
+                                    <div class="dropdown-menu rounded-0 m-0" style="background: #1a1a24; border: 1px solid rgba(255,255,255,0.1);">
+                                        <a th:href="@{/danh-muc/gaming(search='Bàn phím')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-keyboard mr-2 text-primary" style="width: 20px;"></i>Bàn phím</a>
+                                        <a th:href="@{/danh-muc/gaming(search='Chuột')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-mouse mr-2 text-primary" style="width: 20px;"></i>Chuột gaming</a>
+                                        <a th:href="@{/danh-muc/gaming(search='Lót chuột')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-square mr-2 text-primary" style="width: 20px;"></i>Lót chuột</a>
+                                        <a th:href="@{/danh-muc/gaming(search='Tay cầm')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-gamepad mr-2 text-primary" style="width: 20px;"></i>Tay cầm</a>
+                                    </div>
+                                </div>
+
+                                <!-- Danh mục Tai nghe có dropdown -->
+                                <div th:if="${i.url == 'am-thanh'}" class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" th:classappend="${slug == i.url} ? 'active'">Tai nghe</a>
+                                    <div class="dropdown-menu rounded-0 m-0" style="background: #1a1a24; border: 1px solid rgba(255,255,255,0.1);">
+                                        <a th:href="@{/danh-muc/am-thanh(search='Bluetooth')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fab fa-bluetooth mr-2 text-primary" style="width: 20px;"></i>Bluetooth</a>
+                                        <a th:href="@{/danh-muc/am-thanh(search='Chụp tai')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-headphones mr-2 text-primary" style="width: 20px;"></i>Chụp tai</a>
+                                        <a th:href="@{/danh-muc/am-thanh(search='Nhét tai')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-music mr-2 text-primary" style="width: 20px;"></i>Nhét tai</a>
+                                        <a th:href="@{/danh-muc/am-thanh(search='Có dây')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-plug mr-2 text-primary" style="width: 20px;"></i>Có dây</a>
+                                        <a th:href="@{/danh-muc/am-thanh(search='Thể thao')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-running mr-2 text-primary" style="width: 20px;"></i>Thể thao</a>
+                                        <a th:href="@{/danh-muc/am-thanh(search='Gaming')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-gamepad mr-2 text-primary" style="width: 20px;"></i>Gaming</a>
+                                    </div>
+                                </div>
+
+                                <!-- Danh mục Laptop có dropdown -->
+                                <div th:if="${i.url == 'laptop'}" class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" th:classappend="${slug == i.url} ? 'active'">Laptop</a>
+                                    <div class="dropdown-menu rounded-0 m-0" style="background: #1a1a24; border: 1px solid rgba(255,255,255,0.1);">
+                                        <a th:href="@{/danh-muc/laptop(search='MacBook')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fab fa-apple mr-2 text-primary" style="width: 20px;"></i>MacBook</a>
+                                        <a th:href="@{/danh-muc/laptop(search='ASUS')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-laptop mr-2 text-primary" style="width: 20px;"></i>ASUS</a>
+                                        <a th:href="@{/danh-muc/laptop(search='Lenovo')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-laptop mr-2 text-primary" style="width: 20px;"></i>Lenovo</a>
+                                        <a th:href="@{/danh-muc/laptop(search='Dell')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-laptop mr-2 text-primary" style="width: 20px;"></i>Dell</a>
+                                        <a th:href="@{/danh-muc/laptop(search='HP')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-laptop mr-2 text-primary" style="width: 20px;"></i>HP</a>
+                                        <a th:href="@{/danh-muc/laptop(search='Acer')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-laptop mr-2 text-primary" style="width: 20px;"></i>Acer</a>
+                                    </div>
+                                </div>
+
+                                <!-- Danh mục Điện thoại có dropdown -->
+                                <div th:if="${i.url == 'dien-thoai'}" class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" th:classappend="${slug == i.url} ? 'active'">Điện thoại</a>
+                                    <div class="dropdown-menu rounded-0 m-0" style="background: #1a1a24; border: 1px solid rgba(255,255,255,0.1);">
+                                        <a th:href="@{/danh-muc/dien-thoai(search='iPhone')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fab fa-apple mr-2 text-primary" style="width: 20px;"></i>iPhone</a>
+                                        <a th:href="@{/danh-muc/dien-thoai(search='Samsung')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-mobile-alt mr-2 text-primary" style="width: 20px;"></i>Samsung</a>
+                                        <a th:href="@{/danh-muc/dien-thoai(search='Oppo')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-mobile-alt mr-2 text-primary" style="width: 20px;"></i>Oppo</a>
+                                        <a th:href="@{/danh-muc/dien-thoai(search='Xiaomi')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-mobile-alt mr-2 text-primary" style="width: 20px;"></i>Xiaomi</a>
+                                        <a th:href="@{/danh-muc/dien-thoai(search='Realme')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-mobile-alt mr-2 text-primary" style="width: 20px;"></i>Realme</a>
+                                        <a th:href="@{/danh-muc/dien-thoai(search='Phổ thông')}" class="dropdown-item text-white custom-dropdown-item py-2"><i class="fas fa-phone mr-2 text-primary" style="width: 20px;"></i>Phổ thông</a>
+                                    </div>
+                                </div>
+                            </th:block>
+                        </div>
+                        <div class="navbar-nav ml-auto py-0">
+                            <!-- Chưa đăng nhập -->
+                            <a sec:authorize="isAnonymous()" th:href="@{/dang-nhap}" class="nav-item nav-link">Đăng nhập</a>
+                            <a sec:authorize="isAnonymous()" th:href="@{/dang-ky}" class="nav-item nav-link">Đăng ký</a>
+                            
+                            <!-- Đã đăng nhập -->
+                            <span sec:authorize="isAuthenticated()" class="nav-item nav-link text-white font-weight-medium">
+                                Xin chào, <span sec:authentication="name" class="text-primary">User</span>!
+                            </span>
+                            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="form-inline d-inline">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit" class="btn btn-link nav-item nav-link border-0 bg-transparent text-secondary py-0" style="outline: none; cursor: pointer;">Đăng xuất</button>
+                            </form>
+                        </div>
+                    </div>
+                </nav>
+                <div th:if="${isHome == true}" id="header-carousel" class="carousel slide" data-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" style="height: 410px;">
+                            <img class="img-fluid" th:src="@{/img/carousel-1.jpg}" alt="Image">
+                            <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                                <div class="p-3" style="max-width: 700px;">
+                                    <h4 class="text-light text-uppercase font-weight-medium mb-3">Siêu Ưu Đãi Mùa Hè</h4>
+                                    <h3 class="display-4 text-white font-weight-semi-bold mb-4">Smartphone & Laptop Hi-End</h3>
+                                    <a th:href="@{/danh-muc/dien-thoai}" class="btn btn-light py-2 px-3">Mua ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item" style="height: 410px;">
+                            <img class="img-fluid" th:src="@{/img/carousel-1.jpg}" alt="Image">
+                            <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                                <div class="p-3" style="max-width: 700px;">
+                                    <h4 class="text-light text-uppercase font-weight-medium mb-3">Đỉnh Cao Công Nghệ</h4>
+                                    <h3 class="display-4 text-white font-weight-semi-bold mb-4">Bảo Hành Chính Hãng 12 Tháng</h3>
+                                    <a th:href="@{/danh-muc/laptop}" class="btn btn-light py-2 px-3">Khám phá</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="carousel-control-prev" href="#header-carousel" data-slide="prev">
+                        <div class="btn btn-dark" style="width: 45px; height: 45px;">
+                            <span class="carousel-control-prev-icon mb-n2"></span>
+                        </div>
+                    </a>
+                    <a class="carousel-control-next" href="#header-carousel" data-slide="next">
+                        <div class="btn btn-dark" style="width: 45px; height: 45px;">
+                            <span class="carousel-control-next-icon mb-n2"></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar End -->
+</th:block>
+</body>
+
+</html>

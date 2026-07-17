@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+
+<body>
+      <th:block layout:fragment="content">
+            <!-- Featured Start -->
+            <div class="container-fluid pt-5">
+                  <div class="row px-xl-5 pb-3">
+                        <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                              <div class="d-flex align-items-center border mb-4 feature-box" style="padding: 30px; border-radius: 12px; background: rgba(30, 30, 38, 0.4);">
+                                    <span class="feature-icon mr-3"><i class="fas fa-award"></i></span>
+                                    <h5 class="font-weight-semi-bold m-0 text-white">Sản phẩm chính hãng</h5>
+                              </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                              <div class="d-flex align-items-center border mb-4 feature-box" style="padding: 30px; border-radius: 12px; background: rgba(30, 30, 38, 0.4);">
+                                    <span class="feature-icon mr-3"><i class="fas fa-shipping-fast"></i></span>
+                                    <h5 class="font-weight-semi-bold m-0 text-white">Giao hàng miễn phí</h5>
+                              </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                              <div class="d-flex align-items-center border mb-4 feature-box" style="padding: 30px; border-radius: 12px; background: rgba(30, 30, 38, 0.4);">
+                                    <span class="feature-icon mr-3"><i class="fas fa-undo-alt"></i></span>
+                                    <h5 class="font-weight-semi-bold m-0 text-white">14 ngày đổi trả</h5>
+                              </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                              <div class="d-flex align-items-center border mb-4 feature-box" style="padding: 30px; border-radius: 12px; background: rgba(30, 30, 38, 0.4);">
+                                    <span class="feature-icon mr-3"><i class="fas fa-headset"></i></span>
+                                    <h5 class="font-weight-semi-bold m-0 text-white">Hỗ trợ 24/7</h5>
+                              </div>
+                        </div>
+                  </div>
+            </div>
+            <!-- Featured End -->
+
+
+            <!-- Categories Start -->
+            <div class="container-fluid pt-5">
+                  <div class="text-center mb-4">
+                        <h2 class="section-title px-5"><span class="px-2">Danh Mục Nổi Bật</span></h2>
+                  </div>
+                  <div class="row px-xl-5 pb-3">
+                        <div th:each="c : ${categories}" class="col-lg-4 col-md-6 pb-1">
+                              <div class="cat-item d-flex flex-column border mb-4" style="padding: 30px; border-radius: 16px; transition: all 0.3s; background: rgba(20, 20, 26, 0.6);">
+                                    <!-- Đối với các danh mục thường -->
+                                    <a th:if="${c.url != 'gaming' && c.url != 'am-thanh' && c.url != 'laptop' && c.url != 'dien-thoai'}" th:href="@{'/danh-muc/' + ${c.url}}" class="cat-img position-relative overflow-hidden mb-3 text-center">
+                                          <div class="py-4 rounded" style="background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.1);">
+                                                <i th:class="|${c.url == 'may-tinh-bang' ? 'fas fa-tablet-alt' : 
+                                                             c.url == 'phu-kien' ? 'fas fa-plug' : 'fas fa-laptop-code'} fa-3x text-primary|"></i>
+                                          </div>
+                                    </a>
+                                    <h5 th:if="${c.url != 'gaming' && c.url != 'am-thanh' && c.url != 'laptop' && c.url != 'dien-thoai'}" class="font-weight-semi-bold m-0 text-center text-white" th:text="${c.name}">Tên danh mục</h5>
+
+                                    <!-- Đối với danh mục Laptop (tương tác hiện tiểu mục) -->
+                                    <div th:if="${c.url == 'laptop'}" style="cursor: pointer;" onclick="toggleLaptopSubMenu(event)" class="cat-img position-relative overflow-hidden mb-3 text-center">
+                                          <div class="py-4 rounded" style="background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.1); display: flex; justify-content: center; align-items: center; gap: 15px;">
+                                                <i class="fab fa-apple fa-2x text-primary"></i>
+                                                <i class="fas fa-laptop fa-3x text-primary" style="margin: 0 5px;"></i>
+                                                <i class="fas fa-laptop-code fa-2x text-primary"></i>
+                                          </div>
+                                    </div>
+                                    <h5 th:if="${c.url == 'laptop'}" class="font-weight-semi-bold m-0 text-center text-white" style="cursor: pointer;" onclick="toggleLaptopSubMenu(event)">
+                                          Laptop <i class="fa fa-angle-down ml-2" id="laptopAngleIcon"></i>
+                                    </h5>
+                                    
+                                    <!-- Tiểu mục xổ xuống cho Laptop (dạng lưới 2 cột) -->
+                                    <div th:if="${c.url == 'laptop'}" id="laptopSubMenu" style="display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; width: 100%; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px;">
+                                          <a th:href="@{/danh-muc/laptop(search='MacBook')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fab fa-apple mr-1"></i>MacBook</a>
+                                          <a th:href="@{/danh-muc/laptop(search='ASUS')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-laptop mr-1"></i>ASUS</a>
+                                          <a th:href="@{/danh-muc/laptop(search='Lenovo')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-laptop mr-1"></i>Lenovo</a>
+                                          <a th:href="@{/danh-muc/laptop(search='Dell')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-laptop mr-1"></i>Dell</a>
+                                          <a th:href="@{/danh-muc/laptop(search='HP')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-laptop mr-1"></i>HP</a>
+                                          <a th:href="@{/danh-muc/laptop(search='Acer')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-laptop mr-1"></i>Acer</a>
+                                    </div>
+
+                                    <!-- Đối với danh mục Điện thoại (tương tác hiện tiểu mục) -->
+                                    <div th:if="${c.url == 'dien-thoai'}" style="cursor: pointer;" onclick="togglePhoneSubMenu(event)" class="cat-img position-relative overflow-hidden mb-3 text-center">
+                                          <div class="py-4 rounded" style="background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.1); display: flex; justify-content: center; align-items: center; gap: 15px;">
+                                                <i class="fab fa-apple fa-2x text-primary"></i>
+                                                <i class="fas fa-mobile-alt fa-3x text-primary" style="margin: 0 5px;"></i>
+                                                <i class="fas fa-phone fa-2x text-primary"></i>
+                                          </div>
+                                    </div>
+                                    <h5 th:if="${c.url == 'dien-thoai'}" class="font-weight-semi-bold m-0 text-center text-white" style="cursor: pointer;" onclick="togglePhoneSubMenu(event)">
+                                          Điện thoại <i class="fa fa-angle-down ml-2" id="phoneAngleIcon"></i>
+                                    </h5>
+                                    
+                                    <!-- Tiểu mục xổ xuống cho Điện thoại (dạng lưới 2 cột) -->
+                                    <div th:if="${c.url == 'dien-thoai'}" id="phoneSubMenu" style="display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; width: 100%; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px;">
+                                          <a th:href="@{/danh-muc/dien-thoai(search='iPhone')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fab fa-apple mr-1"></i>iPhone</a>
+                                          <a th:href="@{/danh-muc/dien-thoai(search='Samsung')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-mobile-alt mr-1"></i>Samsung</a>
+                                          <a th:href="@{/danh-muc/dien-thoai(search='Oppo')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-mobile-alt mr-1"></i>Oppo</a>
+                                          <a th:href="@{/danh-muc/dien-thoai(search='Xiaomi')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-mobile-alt mr-1"></i>Xiaomi</a>
+                                          <a th:href="@{/danh-muc/dien-thoai(search='Realme')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-mobile-alt mr-1"></i>Realme</a>
+                                          <a th:href="@{/danh-muc/dien-thoai(search='Phổ thông')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-phone mr-1"></i>Phổ thông</a>
+                                    </div>
+
+                                    <!-- Đối với danh mục Tai nghe (tương tác hiện tiểu mục) -->
+                                    <div th:if="${c.url == 'am-thanh'}" style="cursor: pointer;" onclick="toggleAudioSubMenu(event)" class="cat-img position-relative overflow-hidden mb-3 text-center">
+                                          <div class="py-4 rounded" style="background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.1); display: flex; justify-content: center; align-items: center; gap: 15px;">
+                                                <i class="fab fa-bluetooth fa-2x text-primary"></i>
+                                                <i class="fas fa-headphones fa-3x text-primary" style="margin: 0 5px;"></i>
+                                                <i class="fas fa-music fa-2x text-primary"></i>
+                                          </div>
+                                    </div>
+                                    <h5 th:if="${c.url == 'am-thanh'}" class="font-weight-semi-bold m-0 text-center text-white" style="cursor: pointer;" onclick="toggleAudioSubMenu(event)">
+                                          Tai nghe <i class="fa fa-angle-down ml-2" id="audioAngleIcon"></i>
+                                    </h5>
+                                    
+                                    <!-- Tiểu mục xổ xuống cho Tai nghe (dạng lưới 2 cột) -->
+                                    <div th:if="${c.url == 'am-thanh'}" id="audioSubMenu" style="display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; width: 100%; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px;">
+                                          <a th:href="@{/danh-muc/am-thanh(search='Bluetooth')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fab fa-bluetooth mr-1"></i>Bluetooth</a>
+                                          <a th:href="@{/danh-muc/am-thanh(search='Chụp tai')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-headphones mr-1"></i>Chụp tai</a>
+                                          <a th:href="@{/danh-muc/am-thanh(search='Nhét tai')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-music mr-1"></i>Nhét tai</a>
+                                          <a th:href="@{/danh-muc/am-thanh(search='Có dây')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-plug mr-1"></i>Có dây</a>
+                                          <a th:href="@{/danh-muc/am-thanh(search='Thể thao')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-running mr-1"></i>Thể thao</a>
+                                          <a th:href="@{/danh-muc/am-thanh(search='Gaming')}" class="btn btn-outline-primary btn-sm rounded" style="font-size: 12px; font-weight: 600; padding: 6px 4px;"><i class="fas fa-gamepad mr-1"></i>Gaming</a>
+                                    </div>
+
+                                    <!-- Đối với danh mục Gaming Gear (tương tác hiện tiểu mục) -->
+                                    <div th:if="${c.url == 'gaming'}" style="cursor: pointer;" onclick="toggleGamingSubMenu(event)" class="cat-img position-relative overflow-hidden mb-3 text-center">
+                                          <div class="py-4 rounded" style="background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.1); display: flex; justify-content: center; align-items: center; gap: 15px;">
+                                                <i class="fas fa-keyboard fa-2x text-primary"></i>
+                                                <i class="fas fa-gamepad fa-3x text-primary" style="margin: 0 5px;"></i>
+                                                <i class="fas fa-mouse fa-2x text-primary"></i>
+                                          </div>
+                                    </div>
+                                    <h5 th:if="${c.url == 'gaming'}" class="font-weight-semi-bold m-0 text-center text-white" style="cursor: pointer;" onclick="toggleGamingSubMenu(event)">
+                                          Gaming Gear <i class="fa fa-angle-down ml-2" id="gamingAngleIcon"></i>
+                                    </h5>
+                                    
+                                    <!-- Tiểu mục xổ xuống cho Gaming Gear -->
+                                    <div th:if="${c.url == 'gaming'}" id="gamingSubMenu" style="display: none; flex-direction: column; gap: 10px; margin-top: 15px; width: 100%; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px; text-align: center;">
+                                          <a th:href="@{/danh-muc/gaming(search='Bàn phím')}" class="btn btn-outline-primary btn-sm rounded d-block" style="font-size: 13px; font-weight: 600;"><i class="fas fa-keyboard mr-2"></i>Bàn phím cơ</a>
+                                          <a th:href="@{/danh-muc/gaming(search='Chuột')}" class="btn btn-outline-primary btn-sm rounded d-block" style="font-size: 13px; font-weight: 600;"><i class="fas fa-mouse mr-2"></i>Chuột gaming</a>
+                                          <a th:href="@{/danh-muc/gaming(search='Lót chuột')}" class="btn btn-outline-primary btn-sm rounded d-block" style="font-size: 13px; font-weight: 600;"><i class="fas fa-square mr-2"></i>Lót chuột gaming</a>
+                                          <a th:href="@{/danh-muc/gaming(search='Tay cầm')}" class="btn btn-outline-primary btn-sm rounded d-block" style="font-size: 13px; font-weight: 600;"><i class="fas fa-gamepad mr-2"></i>Tay cầm chơi game</a>
+                                    </div>
+                              </div>
+                        </div>
+                  </div>
+            </div>
+            <!-- Categories End -->
+
+
+            <!-- Offer Start -->
+            <div class="container-fluid offer pt-5">
+                  <div class="row px-xl-5">
+                        <div class="col-md-6 pb-4">
+                              <div class="mb-3 text-left">
+                                    <h5 class="text-uppercase text-primary mb-1">Giảm giá 10%</h5>
+                                    <h3 class="font-weight-semi-bold text-white mb-0">Phụ Kiện Công Nghệ</h3>
+                              </div>
+                              <div class="position-relative mb-2" 
+                                   style="background: url('/img/carousel-1.jpg'); background-size: cover; background-position: center; border-radius: 16px; min-height: 250px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);">
+                                    <div class="position-absolute" style="bottom: 20px; right: 20px; z-index: 1;">
+                                          <a th:href="@{/danh-muc/am-thanh}" class="btn btn-primary py-md-2 px-md-3">Mua ngay</a>
+                                    </div>
+                              </div>
+                        </div>
+                        <div class="col-md-6 pb-4">
+                              <div class="mb-3 text-left">
+                                    <h5 class="text-uppercase text-primary mb-1">Trả góp 0%</h5>
+                                    <h3 class="font-weight-semi-bold text-white mb-0">Âm Thanh & Gaming</h3>
+                              </div>
+                              <div class="position-relative mb-2" 
+                                   style="background: url('/img/carousel-1.jpg'); background-size: cover; background-position: center; border-radius: 16px; min-height: 250px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);">
+                                    <div class="position-absolute" style="bottom: 20px; left: 20px; z-index: 1;">
+                                          <a th:href="@{/danh-muc/gaming}" class="btn btn-primary py-md-2 px-md-3">Khám phá</a>
+                                    </div>
+                              </div>
+                        </div>
+                  </div>
+            </div>
+            <!-- Offer End -->
+
+
+            <!-- Products Start -->
+            <div class="container-fluid pt-5">
+                  <div class="text-center mb-4">
+                        <h2 class="section-title px-5"><span class="px-2">Sản Phẩm Công Nghệ Bán Chạy</span></h2>
+                  </div>
+                  <div class="row px-xl-5 pb-3">
+
+                        <div th:each="i : ${products}" class="col-lg-3 col-md-6 col-sm-12 pb-1">
+                              <div class="card product-item border-0 mb-4">
+                                    <div class="card-header product-img position-relative overflow-hidden bg-transparent border p-0" style="border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;">
+                                          <img class="img-fluid w-100" style="height: 250px; object-fit: contain; padding: 15px;" th:src="@{${#strings.startsWith(i.image, '/') ? i.image : '/' + i.image}}" alt="">
+                                    </div>
+                                    <div class="card-body text-center p-0 pt-4 pb-3">
+                                          <h6 class="text-truncate px-3 mb-3 text-white" th:text="${i.name}">Tên sản phẩm</h6>
+                                          <div class="d-flex justify-content-center">
+                                                <h6 class="text-primary font-weight-bold" th:text="${#numbers.formatDecimal(i.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">30.000.000 đ</h6>
+                                                <h6 class="text-muted ml-2"><del th:text="${#numbers.formatDecimal(i.price * 1.15, 0, 'COMMA', 0, 'POINT')} + ' đ'">34.500.000 đ</del></h6>
+                                          </div>
+                                    </div>
+                                    <div class="card-footer d-flex justify-content-between bg-light border-0">
+                                          <a th:href="@{'/danh-muc/' + ${i.categoryUrl} + '/' + ${i.id}}" class="btn btn-sm text-dark p-0">
+                                                <i class="fas fa-eye text-primary mr-1"></i>Chi tiết
+                                          </a>
+                                          <form th:action="@{/gio-hang/them}" method="post" class="d-inline">
+                                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                                <input type="hidden" name="variantId" th:value="${i.id}">
+                                                <input type="hidden" name="quantity" value="1">
+                                                <button type="submit" class="btn btn-sm text-dark p-0 border-0 bg-transparent">
+                                                      <i class="fas fa-shopping-cart text-primary mr-1"></i>Thêm giỏ hàng
+                                                </button>
+                                          </form>
+                                    </div>
+                              </div>
+                        </div>
+                        
+                  </div>
+            </div>
+            <!-- Products End -->
+
+
+            <!-- Subscribe Start -->
+            <div class="container-fluid my-5" style="background: rgba(30, 30, 38, 0.4); border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                  <div class="row justify-content-md-center py-5 px-xl-5">
+                        <div class="col-md-6 col-12 py-5">
+                              <div class="text-center mb-2 pb-2">
+                                    <h2 class="section-title px-5 mb-3"><span class="px-2">Nhận Tin Khuyến Mãi</span></h2>
+                                    <p>Để lại email của bạn để không bỏ lỡ các đợt giảm giá, ưu đãi đặc quyền cho thành viên NovaTech.</p>
+                              </div>
+                              <form action="">
+                                    <div class="input-group">
+                                          <input type="text" class="form-control border-white p-4" placeholder="Nhập email của bạn...">
+                                          <div class="input-group-append">
+                                                <button class="btn btn-primary px-4">Đăng ký</button>
+                                          </div>
+                                    </div>
+                              </form>
+                        </div>
+                  </div>
+            </div>
+            <!-- Subscribe End -->
+
+
+            <script>
+                  function toggleGamingSubMenu(event) {
+                      event.stopPropagation();
+                      var menu = document.getElementById('gamingSubMenu');
+                      var angleIcon = document.getElementById('gamingAngleIcon');
+                      if (menu.style.display === 'none' || menu.style.display === '') {
+                          menu.style.display = 'flex';
+                          angleIcon.classList.remove('fa-angle-down');
+                          angleIcon.classList.add('fa-angle-up');
+                      } else {
+                          menu.style.display = 'none';
+                          angleIcon.classList.remove('fa-angle-up');
+                          angleIcon.classList.add('fa-angle-down');
+                      }
+                  }
+
+                  function toggleAudioSubMenu(event) {
+                      event.stopPropagation();
+                      var menu = document.getElementById('audioSubMenu');
+                      var angleIcon = document.getElementById('audioAngleIcon');
+                      if (menu.style.display === 'none' || menu.style.display === '') {
+                          menu.style.display = 'grid'; // Grid layout matching our 2-column styles
+                          angleIcon.classList.remove('fa-angle-down');
+                          angleIcon.classList.add('fa-angle-up');
+                      } else {
+                          menu.style.display = 'none';
+                          angleIcon.classList.remove('fa-angle-up');
+                          angleIcon.classList.add('fa-angle-down');
+                      }
+                  }
+
+                  function toggleLaptopSubMenu(event) {
+                      event.stopPropagation();
+                      var menu = document.getElementById('laptopSubMenu');
+                      var angleIcon = document.getElementById('laptopAngleIcon');
+                      if (menu.style.display === 'none' || menu.style.display === '') {
+                          menu.style.display = 'grid';
+                          angleIcon.classList.remove('fa-angle-down');
+                          angleIcon.classList.add('fa-angle-up');
+                      } else {
+                          menu.style.display = 'none';
+                          angleIcon.classList.remove('fa-angle-up');
+                          angleIcon.classList.add('fa-angle-down');
+                      }
+                  }
+
+                  function togglePhoneSubMenu(event) {
+                      event.stopPropagation();
+                      var menu = document.getElementById('phoneSubMenu');
+                      var angleIcon = document.getElementById('phoneAngleIcon');
+                      if (menu.style.display === 'none' || menu.style.display === '') {
+                          menu.style.display = 'grid';
+                          angleIcon.classList.remove('fa-angle-down');
+                          angleIcon.classList.add('fa-angle-up');
+                      } else {
+                          menu.style.display = 'none';
+                          angleIcon.classList.remove('fa-angle-up');
+                          angleIcon.classList.add('fa-angle-down');
+                      }
+                  }
+            </script>
+      </th:block>
+</body>
+
+</html>

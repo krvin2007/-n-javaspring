@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Đề tài - Lê Thành Tài - 501250471</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- DESIGN SYSTEM & CSS TOKENS --- */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-glass: rgba(22, 22, 33, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.06);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            
+            /* Neon Accents */
+            --color-primary: #00f2fe;    /* Neon Cyan */
+            --color-secondary: #4facfe;  /* Electric Blue */
+            --color-purple: #9b5de5;     /* Electric Purple */
+            --color-green: #2ecc71;      /* Emerald Green */
+            --color-pink: #f15bb5;       /* Hot Pink */
+            --color-yellow: #fee440;     /* Yellow */
+            
+            --gradient-accent: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            --gradient-purple: linear-gradient(135deg, var(--color-purple), var(--color-pink));
+            --font-heading: 'Inter', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            user-select: none;
+        }
+
+        /* Gradient background glows */
+        .glow-overlay {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-1 { top: -200px; left: -200px; }
+        .glow-2 { bottom: -200px; right: -200px; }
+
+        /* --- SIDEBAR NAVIGATION --- */
+        .sidebar {
+            width: 80px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-glass);
+            display: flex;
+            flex-column: column;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 0;
+            z-index: 10;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sidebar:hover {
+            width: 260px;
+        }
+
+        .sidebar-logo {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 24px;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            white-space: nowrap;
+        }
+
+        .sidebar-logo i {
+            -webkit-text-fill-color: var(--color-primary);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            width: 100%;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .menu-item span {
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            font-size: 14px;
+        }
+
+        .sidebar:hover .menu-item span {
+            opacity: 1;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.02);
+            border-left-color: var(--color-primary);
+        }
+
+        .menu-item.active i {
+            color: var(--color-primary);
+            transform: scale(1.1);
+        }
+
+        /* --- MAIN SLIDES CONTAINER --- */
+        .presentation-container {
+            flex-grow: 1;
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Top Progress Bar */
+        .progress-bar-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 5;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-accent);
+            transition: width 0.3s ease;
+        }
+
+        /* Slide layout */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 80px 80px 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(50px) scale(0.98);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0) scale(1);
+        }
+
+        /* Slide header */
+        .slide-header {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 15px;
+        }
+
+        .slide-title {
+            font-family: var(--font-heading);
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-title span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-subtitle {
+            display: none;
+        }
+
+        /* Slide content styling */
+        .slide-body {
+            flex-grow: 1;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            gap: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            width: 100%;
+            gap: 30px;
+        }
+
+        /* --- PROBLEM CYCLE FLOW --- */
+        .problem-flow-container {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        .problem-node {
+            position: absolute;
+            width: 32.2%;
+            height: 190px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+            z-index: 2;
+        }
+
+        .problem-node:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2);
+        }
+
+        .problem-node.node-1 {
+            top: 10px;
+            left: 33.9%;
+        }
+
+        .problem-node.node-2 {
+            bottom: 10px;
+            right: 4.4%;
+        }
+
+        .problem-node.node-3 {
+            bottom: 10px;
+            left: 4.4%;
+        }
+
+        .problem-icon {
+            font-size: 32px;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+
+        .problem-node h3 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .problem-node p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* SVG flow lines styles */
+        .flow-svg-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .flow-line {
+            stroke-dasharray: 8 6;
+            animation: flowDash 1.2s linear infinite;
+        }
+
+        @keyframes flowDash {
+            to {
+                stroke-dashoffset: -14;
+            }
+        }
+
+        /* --- CARDS & GLASSMORPHISM --- */
+        .card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(12px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.05);
+        }
+
+        .card-header-icon {
+            font-size: 32px;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .card-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Custom list style */
+        ul.custom-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        ul.custom-bullets li {
+            position: relative;
+            padding-left: 30px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        ul.custom-bullets li i {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            color: var(--color-primary);
+            font-size: 16px;
+        }
+
+        ul.custom-bullets li strong {
+            color: var(--color-secondary);
+        }
+
+        /* Title Slide Custom styling */
+        .title-slide {
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .title-slide h1 {
+            font-family: var(--font-heading);
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .title-slide h1 span {
+            background: linear-gradient(90deg, var(--color-primary), var(--color-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-slide h2 {
+            font-size: 20px;
+            color: var(--color-secondary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+
+        .title-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .info-pill {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .info-pill i {
+            font-size: 24px;
+            color: var(--color-purple);
+            margin-bottom: 10px;
+        }
+
+        .info-pill h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-pill p {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* --- INTERACTIVE MVC SIMULATOR --- */
+        .mvc-sim-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 30px;
+        }
+
+        .mvc-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .mvc-node {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .mvc-node i {
+            font-size: 28px;
+            color: var(--text-muted);
+        }
+
+        .mvc-node span {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Node active styles */
+        .mvc-node.active-cyan { border-color: var(--color-primary); box-shadow: 0 0 20px rgba(0,242,254,0.3); }
+        .mvc-node.active-cyan i, .mvc-node.active-cyan span { color: var(--color-primary); }
+
+        .mvc-node.active-blue { border-color: var(--color-secondary); box-shadow: 0 0 20px rgba(79,172,254,0.3); }
+        .mvc-node.active-blue i, .mvc-node.active-blue span { color: var(--color-secondary); }
+
+        .mvc-node.active-purple { border-color: var(--color-purple); box-shadow: 0 0 20px rgba(155,89,182,0.3); }
+        .mvc-node.active-purple i, .mvc-node.active-purple span { color: var(--color-purple); }
+
+        .mvc-node.active-green { border-color: var(--color-green); box-shadow: 0 0 20px rgba(46,204,113,0.3); }
+        .mvc-node.active-green i, .mvc-node.active-green span { color: var(--color-green); }
+
+        .mvc-node.active-yellow { border-color: var(--color-yellow); box-shadow: 0 0 20px rgba(254,228,64,0.3); }
+        .mvc-node.active-yellow i, .mvc-node.active-yellow span { color: var(--color-yellow); }
+
+        /* Connector arrows */
+        .mvc-line {
+            flex-grow: 1;
+            height: 4px;
+            background: var(--border-glass);
+            margin: 0 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Light pulse animation along lines */
+        .mvc-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+            transition: left 0.5s linear;
+        }
+
+        .mvc-line.active-pulse-forward::after {
+            left: 100%;
+            background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+            transition: left 0.8s ease-in-out;
+        }
+
+        .mvc-line.active-pulse-backward::after {
+            left: -100%;
+            background: linear-gradient(90deg, transparent, var(--color-secondary), transparent);
+            transition: left 0.8s ease-in-out;
+        }
+
+        .mvc-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mvc-panel h4 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mvc-panel p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .btn {
+            background: var(--gradient-accent);
+            border: none;
+            color: #fff;
+            padding: 12px 25px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            align-self: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* --- INTERACTIVE DB SCHEMA --- */
+        .db-sim-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .db-table {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .db-table-header {
+            background: rgba(255,255,255,0.03);
+            padding: 10px 15px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 15px;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .db-table-header span {
+            color: var(--color-primary);
+        }
+
+        .db-table-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .db-field {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .db-field .pk { color: var(--color-yellow); font-weight: 600; }
+        .db-field .fk { color: var(--color-purple); font-weight: 600; }
+        .db-field .type { color: #555866; }
+
+        /* Highlight related tables on hover */
+        .db-table.highlighted {
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 15px rgba(79, 172, 254, 0.2);
+            transform: scale(1.03);
+        }
+
+        /* Keyboard controls helper at bottom */
+        .controls-helper {
+            position: absolute;
+            bottom: 25px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            z-index: 5;
+        }
+
+        .key-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        /* --- CODE PREVIEW BOX --- */
+        .code-preview {
+            background: #060608;
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            color: #a9b1d6;
+            overflow-x: auto;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .code-preview::before {
+            content: "JAVA TEST";
+            position: absolute;
+            top: 5px;
+            right: 15px;
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .code-keyword { color: #bb9af7; }
+        .code-annotation { color: #ff9e64; }
+        .code-string { color: #9ece6a; }
+        .code-comment { color: #565f89; }
+
+        /* Animations for slide elements */
+        .slide.active .animate-fade-in {
+            animation: fadeInUp 0.6s forwards cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+        }
+        .slide.active .delay-1 { animation-delay: 0.1s; }
+        .slide.active .delay-2 { animation-delay: 0.2s; }
+        .slide.active .delay-3 { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Fixed School Logo */
+        .school-logo-fixed {
+            position: absolute;
+            top: 15px;
+            right: 40px;
+            width: 110px;
+            height: 110px;
+            z-index: 100;
+            pointer-events: none;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Slide Counter Capsule */
+        .slide-counter {
+            position: absolute;
+            bottom: 25px;
+            right: 40px;
+            font-family: var(--font-heading);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Gradient Glowing Balls -->
+    <div class="glow-overlay glow-1"></div>
+    <div class="glow-overlay glow-2"></div>
+
+    <!-- --- SIDEBAR MENU --- -->
+    <div class="sidebar">
+        <ul class="sidebar-menu" style="margin-top: 20px;">
+            <li class="menu-item active" data-slide-index="0" onclick="goToSlide(0)"><i class="fa-solid fa-home"></i><span></span></li>
+            <li class="menu-item" data-slide-index="1" onclick="goToSlide(1)"><i class="fa-solid fa-list-ol"></i><span>Nội dung báo cáo</span></li>
+            <li class="menu-item" data-slide-index="2" onclick="goToSlide(2)"><i class="fa-solid fa-lightbulb"></i><span>Đặt vấn đề</span></li>
+            <li class="menu-item" data-slide-index="3" onclick="goToSlide(3)"><i class="fa-solid fa-bullseye"></i><span>Mục tiêu sản phẩm</span></li>
+            <li class="menu-item" data-slide-index="4" onclick="goToSlide(4)"><i class="fa-solid fa-server"></i><span>Tổng quan công nghệ</span></li>
+            <li class="menu-item" data-slide-index="5" onclick="goToSlide(5)"><i class="fa-solid fa-sitemap"></i><span>Mô hình MVC</span></li>
+            <li class="menu-item" data-slide-index="6" onclick="goToSlide(6)"><i class="fa-solid fa-database"></i><span>Cơ sở dữ liệu</span></li>
+            <li class="menu-item" data-slide-index="7" onclick="goToSlide(7)"><i class="fa-solid fa-gears"></i><span>Nghiệp vụ hệ thống</span></li>
+            <li class="menu-item" data-slide-index="8" onclick="goToSlide(8)"><i class="fa-solid fa-shopping-cart"></i><span>Giỏ hàng và Tồn kho</span></li>
+            <li class="menu-item" data-slide-index="9" onclick="goToSlide(9)"><i class="fa-solid fa-receipt"></i><span>Đặt hàng và Trừ kho</span></li>
+            <li class="menu-item" data-slide-index="10" onclick="goToSlide(10)"><i class="fa-solid fa-vial"></i><span>Kiểm thử tự động</span></li>
+            <li class="menu-item" data-slide-index="11" onclick="goToSlide(11)"><i class="fa-solid fa-desktop"></i><span>Demo</span></li>
+            <li class="menu-item" data-slide-index="12" onclick="goToSlide(12)"><i class="fa-solid fa-compass"></i><span>Hướng phát triển</span></li>
+            <li class="menu-item" data-slide-index="13" onclick="goToSlide(13)"><i class="fa-solid fa-circle-check"></i><span>Lời cảm ơn</span></li>
+        </ul>
+    </div>
+
+    <!-- --- MAIN PRESENTATION --- -->
+    <div class="presentation-container">
+        <!-- Fixed School Logo -->
+        <img src="itc-logo.png" class="school-logo-fixed" alt="ITC Logo">
+        
+        <!-- Slide Counter -->
+        <div class="slide-counter" id="slideCounter"></div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- SLIDE 1: BÌA BÁO CÁO -->
+        <div class="slide title-slide active">
+            <div class="school-header animate-fade-in" style="position: absolute; top: 40px; left: 80px; font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: var(--color-primary); text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-school"></i> Trường Cao Đẳng Công Nghệ Thông Tin TP. Hồ Chí Minh ( ITC )
+            </div>
+            <h2 class="animate-fade-in" style="margin-top: 50px;">Báo cáo đồ án môn học Javaspring</h2>
+            <h1 class="animate-fade-in delay-1">Web bán hàng <br><span>Đồ Công Nghệ</span></h1>
+            
+            <div class="title-info-grid animate-fade-in delay-2" style="margin: 40px auto 0 auto; grid-template-columns: repeat(3, 1fr); max-width: 900px;">
+                <div class="info-pill">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <h4>Sinh viên thực hiện</h4>
+                    <p>Lê Thành Tài</p>
+                </div>
+                <div class="info-pill">
+                    <i class="fa-solid fa-id-card"></i>
+                    <h4>Mã số sinh viên</h4>
+                    <p>501250471</p>
+                </div>
+                <div class="info-pill">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <h4>Giảng viên hướng dẫn</h4>
+                    <p>Trương Như Nhật</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: NỘI DUNG THUYẾT TRÌNH -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-list-ol" style="color: var(--color-primary);"></i><span>Nội dung thuyết trình</span></div>
+                <div class="slide-subtitle">Tổng quan</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2 animate-fade-in" style="width: 100%; gap: 30px;">
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div class="card" style="padding: 15px 20px; display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 20px; font-weight: 800; color: var(--color-primary); background: rgba(0, 242, 254, 0.08); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff;"><i class="fa-solid fa-lightbulb" style="color: var(--color-primary); margin-right: 8px;"></i>Đặt vấn đề thực tế</h4>
+                            </div>
+                        </div>
+                        <div class="card" style="padding: 15px 20px; display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 20px; font-weight: 800; color: var(--color-purple); background: rgba(155, 89, 182, 0.08); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff;"><i class="fa-solid fa-bullseye" style="color: var(--color-purple); margin-right: 8px;"></i>Mục tiêu của sản phẩm</h4>
+                            </div>
+                        </div>
+                        <div class="card" style="padding: 15px 20px; display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 20px; font-weight: 800; color: var(--color-green); background: rgba(46, 204, 113, 0.08); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff;"><i class="fa-solid fa-server" style="color: var(--color-green); margin-right: 8px;"></i>Tổng quan công nghệ</h4>
+                            </div>
+                        </div>
+                        <div class="card" style="padding: 15px 20px; display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 20px; font-weight: 800; color: var(--color-secondary); background: rgba(79, 172, 254, 0.08); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">4</div>
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff;"><i class="fa-solid fa-sitemap" style="color: var(--color-secondary); margin-right: 8px;"></i>Kiến trúc mô hình MVC</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div class="card" style="padding: 15px 20px; display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 20px; font-weight: 800; color: var(--color-purple); background: rgba(155, 89, 182, 0.08); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">5</div>
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff;"><i class="fa-solid fa-database" style="color: var(--color-purple); margin-right: 8px;"></i>Thiết kế cơ sở dữ liệu</h4>
+                            </div>
+                        </div>
+                        <div class="card" style="padding: 15px 20px; display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 20px; font-weight: 800; color: var(--color-primary); background: rgba(0, 242, 254, 0.08); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">6</div>
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff;"><i class="fa-solid fa-shopping-cart" style="color: var(--color-primary); margin-right: 8px;"></i>Nghiệp vụ Giỏ hàng và Kiểm kho</h4>
+                            </div>
+                        </div>
+                        <div class="card" style="padding: 15px 20px; display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 20px; font-weight: 800; color: var(--color-green); background: rgba(46, 204, 113, 0.08); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">7</div>
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff;"><i class="fa-solid fa-receipt" style="color: var(--color-green); margin-right: 8px;"></i>Đặt hàng và Trừ kho tự động</h4>
+                            </div>
+                        </div>
+                        <div class="card" style="padding: 15px 20px; display: flex; align-items: center; gap: 20px;">
+                            <div style="font-size: 20px; font-weight: 800; color: var(--color-yellow); background: rgba(254, 228, 64, 0.08); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">8</div>
+                            <div>
+                                <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: #fff;"><i class="fa-solid fa-vial" style="color: var(--color-yellow); margin-right: 8px;"></i>Kiểm thử, Demo và Phát triển</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: ĐẶT VẤN ĐỀ -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-lightbulb" style="color: var(--color-primary);"></i><span>Đặt vấn đề thực tế</span></div>
+                <div class="slide-subtitle">Phần I: Đặt vấn đề</div>
+            </div>
+            <div class="slide-body">
+                <div class="problem-flow-container">
+                    
+                    <!-- SVG Flow Lines -->
+                    <svg class="flow-svg-bg" viewBox="0 0 900 480" preserveAspectRatio="none">
+                        <defs>
+                            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-primary)" />
+                            </marker>
+                            <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-purple)" />
+                            </marker>
+                            <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-green)" />
+                            </marker>
+                        </defs>
+                        
+                        <!-- Path 1 -> 2 (E-commerce to platforms) -->
+                        <path class="flow-line flow-line-1" d="M 588 105 C 680 105, 710 180, 715 280" fill="none" stroke="var(--color-primary)" stroke-width="3" marker-end="url(#arrow-cyan)" />
+                        
+                        <!-- Path 2 -> 3 (platforms to solution) -->
+                        <path class="flow-line flow-line-2" d="M 570 375 L 330 375" fill="none" stroke="var(--color-purple)" stroke-width="3" marker-end="url(#arrow-purple)" />
+                        
+                        <!-- Path 3 -> 1 (solution to E-commerce) -->
+                        <path class="flow-line flow-line-3" d="M 185 280 C 190 200, 220 150, 298 105" fill="none" stroke="var(--color-green)" stroke-width="3" marker-end="url(#arrow-green)" />
+                    </svg>
+
+                    <!-- Node 1: E-commerce -->
+                    <div class="problem-node node-1 animate-fade-in">
+                        <div class="problem-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>1. Phát Triển Thương Mại Điện Tử</h3>
+                        <p>Mua sắm trực tuyến trở thành thói quen thiết yếu của người tiêu dùng hiện đại.</p>
+                    </div>
+
+                    <!-- Node 2: Platforms challenges -->
+                    <div class="problem-node node-2 animate-fade-in delay-1">
+                        <div class="problem-icon" style="color: var(--color-purple);"><i class="fa-solid fa-store-slash"></i></div>
+                        <h3>2. Hạn Chế Từ Các Sàn Lớn</h3>
+                        <p>Chi phí sàn cao, khó tự chủ quản trị tệp khách hàng và xây dựng thương hiệu riêng.</p>
+                    </div>
+
+                    <!-- Node 3: Independent website solution -->
+                    <div class="problem-node node-3 animate-fade-in delay-2">
+                        <div class="problem-icon" style="color: var(--color-green);"><i class="fa-solid fa-globe"></i></div>
+                        <h3>3. Giải Pháp Website Độc Lập</h3>
+                        <p>Cần một website độc lập có hiệu năng ổn định, bảo mật cao và chi phí vận hành thấp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: MỤC TIÊU ĐỀ TÀI -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-bullseye" style="color: var(--color-purple);"></i><span>Mục tiêu của sản phẩm</span></div>
+                <div class="slide-subtitle">Phần I: Mục tiêu đề tài</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2" style="width: 100%; gap: 30px;">
+                    <!-- Left: Giải quyết vấn đề -->
+                    <div class="card animate-fade-in" style="border-color: rgba(0, 242, 254, 0.2); background: linear-gradient(135deg, rgba(0, 242, 254, 0.05), rgba(255, 255, 255, 0.01)); display: flex; flex-direction: column; gap: 20px; padding: 30px;">
+                        <h3 class="card-title" style="color: var(--color-primary); font-size: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; margin-bottom: 10px;">
+                            <i class="fa-solid fa-circle-question" style="margin-right: 10px;"></i>Giải quyết vấn đề
+                        </h3>
+                        <ul class="custom-bullets" style="gap: 20px;">
+                            <li style="font-size: 16px; line-height: 1.6;"><i class="fa-solid fa-arrow-trend-up" style="color: var(--color-primary); font-size: 18px;"></i> Nhu cầu mua sắm trực tuyến ngày càng tăng cao.</li>
+                            <li style="font-size: 16px; line-height: 1.6;"><i class="fa-solid fa-store" style="color: var(--color-primary); font-size: 18px;"></i> Cửa hàng cần một giải pháp website độc lập để tối ưu chi phí vận hành.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Right: Kế hoạch thực hiện -->
+                    <div class="card animate-fade-in delay-1" style="border-color: rgba(155, 89, 182, 0.2); background: linear-gradient(135deg, rgba(155, 89, 182, 0.05), rgba(255, 255, 255, 0.01)); display: flex; flex-direction: column; gap: 20px; padding: 30px;">
+                        <h3 class="card-title" style="color: var(--color-purple); font-size: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; margin-bottom: 10px;">
+                            <i class="fa-solid fa-calendar-check" style="margin-right: 10px;"></i>Kế hoạch
+                        </h3>
+                        <ul class="custom-bullets" style="gap: 20px;">
+                            <li style="font-size: 16px; line-height: 1.6;"><i class="fa-solid fa-shield-halved" style="color: var(--color-purple); font-size: 18px;"></i> Xây dựng website bán hàng hoạt động ổn định và bảo mật.</li>
+                            <li style="font-size: 16px; line-height: 1.6;"><i class="fa-solid fa-route" style="color: var(--color-purple); font-size: 18px;"></i> Hỗ trợ đầy đủ quy trình: <br>
+                                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; font-weight: 600;">
+                                    <span style="color: var(--color-secondary); background: rgba(79, 172, 254, 0.1); padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(79, 172, 254, 0.2);">Duyệt sản phẩm</span>
+                                    <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 10px;"></i>
+                                    <span style="color: var(--color-secondary); background: rgba(79, 172, 254, 0.1); padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(79, 172, 254, 0.2);">Chọn biến thể</span>
+                                    <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 10px;"></i>
+                                    <span style="color: var(--color-secondary); background: rgba(79, 172, 254, 0.1); padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(79, 172, 254, 0.2);">Giỏ hàng</span>
+                                    <i class="fa-solid fa-arrow-right" style="color: var(--text-muted); font-size: 10px;"></i>
+                                    <span style="color: var(--color-secondary); background: rgba(79, 172, 254, 0.1); padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(79, 172, 254, 0.2);">Thanh toán</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: TỔNG QUAN CÔNG NGHỆ -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-server" style="color: var(--color-green);"></i><span>Tổng quan công nghệ hệ thống</span></div>
+                <div class="slide-subtitle">Phần II: Tổng quan công nghệ</div>
+            </div>
+            <div class="slide-body">
+                <div class="problem-flow-container">
+                    
+                    <!-- SVG Flow Lines -->
+                    <svg class="flow-svg-bg" viewBox="0 0 900 480" preserveAspectRatio="none">
+                        <defs>
+                            <marker id="arrow-tech-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-primary)" />
+                            </marker>
+                            <marker id="arrow-tech-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-purple)" />
+                            </marker>
+                            <marker id="arrow-tech-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-green)" />
+                            </marker>
+                        </defs>
+                        
+                        <!-- Path 1 -> 2 (Back-End Core -> Data Storage) -->
+                        <path class="flow-line flow-line-1" d="M 588 105 C 680 105, 710 180, 715 280" fill="none" stroke="var(--color-purple)" stroke-width="3" marker-end="url(#arrow-tech-purple)" />
+                        
+                        <!-- Path 2 -> 3 (Data Storage -> Front-End Page) -->
+                        <path class="flow-line flow-line-2" d="M 570 375 L 330 375" fill="none" stroke="var(--color-green)" stroke-width="3" marker-end="url(#arrow-tech-green)" />
+                        
+                        <!-- Path 3 -> 1 (Front-End Page -> Back-End Core) -->
+                        <path class="flow-line flow-line-3" d="M 185 280 C 190 200, 220 150, 298 105" fill="none" stroke="var(--color-primary)" stroke-width="3" marker-end="url(#arrow-tech-cyan)" />
+                    </svg>
+
+                    <!-- Node 1: Back-End Core (top center) -->
+                    <div class="problem-node node-1 animate-fade-in" style="border-color: rgba(0, 242, 254, 0.35);">
+                        <div class="problem-icon" style="color: var(--color-primary);"><i class="fa-brands fa-java"></i></div>
+                        <h3>Lõi xử lý Back-End</h3>
+                        <p><strong>Java 17</strong> và <strong>Spring Boot 4</strong>:<br>Tự động cấu hình, hỗ trợ phát triển nhanh ứng dụng Web và các API RESTful ổn định.</p>
+                    </div>
+
+                    <!-- Node 2: Data Storage (bottom right) -->
+                    <div class="problem-node node-2 animate-fade-in delay-1" style="border-color: rgba(155, 89, 182, 0.35);">
+                        <div class="problem-icon" style="color: var(--color-purple);"><i class="fa-solid fa-database"></i></div>
+                        <h3>Lưu trữ dữ liệu</h3>
+                        <p><strong>MySQL</strong> và <strong>Spring Data JPA</strong>:<br>Truy vấn cơ sở dữ liệu hướng đối tượng qua ORM Hibernate, loại bỏ viết mã SQL thô phức tạp.</p>
+                    </div>
+
+                    <!-- Node 3: Front-End Page (bottom left) -->
+                    <div class="problem-node node-3 animate-fade-in delay-2" style="border-color: rgba(46, 204, 113, 0.35);">
+                        <div class="problem-icon" style="color: var(--color-green);"><i class="fa-solid fa-code"></i></div>
+                        <h3>Giao diện Front-End</h3>
+                        <p><strong>Thymeleaf</strong> và <strong>Bootstrap</strong>:<br>Hỗ trợ hiển thị động dữ liệu từ phía Máy chủ, thiết kế tương thích (Responsive) với nhiều dòng thiết bị.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: KIẾN TRÚC MÔ HÌNH MVC -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-sitemap" style="color: var(--color-primary);"></i><span>Kiến trúc mô hình MVC tương tác</span></div>
+                <div class="slide-subtitle">Phần II: Kiến trúc MVC</div>
+            </div>
+            <div class="slide-body">
+                <div class="mvc-sim-container animate-fade-in">
+                    
+                    <!-- Diagram nodes and connecting lines -->
+                    <div class="mvc-diagram">
+                        <div class="mvc-node" id="node-user">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <span>Người dùng (User)</span>
+                        </div>
+                        <div class="mvc-line" id="line-1"></div>
+                        <div class="mvc-node" id="node-view">
+                            <i class="fa-solid fa-desktop"></i>
+                            <span>Giao diện (View)</span>
+                        </div>
+                        <div class="mvc-line" id="line-2"></div>
+                        <div class="mvc-node" id="node-controller">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>Điều khiển (Controller)</span>
+                        </div>
+                        <div class="mvc-line" id="line-3"></div>
+                        <div class="mvc-node" id="node-service">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <span>Dịch vụ (Service)</span>
+                        </div>
+                        <div class="mvc-line" id="line-4"></div>
+                        <div class="mvc-node" id="node-repo">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span>Lưu trữ (Repository)</span>
+                        </div>
+                        <div class="mvc-line" id="line-5"></div>
+                        <div class="mvc-node" id="node-db">
+                            <i class="fa-solid fa-database"></i>
+                            <span>CSDL (MySQL DB)</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel explaining selected node -->
+                    <div class="mvc-panel" id="mvcPanel">
+                        <h4 id="panelTitle"><i class="fa-solid fa-info-circle"></i> Trực quan hóa mô hình MVC</h4>
+                        <p id="panelText">Nhấn nút "Bắt đầu mô phỏng" bên dưới để xem luồng dữ liệu của một yêu cầu (Request) thực tế từ Người dùng qua các tầng xử lý của Spring Boot và cập nhật cơ sở dữ liệu MySQL.</p>
+                    </div>
+
+                    <button class="btn" id="mvcSimBtn" onclick="nextMvcStep()"><i class="fa-solid fa-play"></i> Bắt đầu mô phỏng</button>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: THIẾT KẾ DATABASE -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-database" style="color: var(--color-purple);"></i><span>Thiết kế cơ sở dữ liệu và Biến thể</span></div>
+                <div class="slide-subtitle">Phần III: Cơ sở dữ liệu</div>
+            </div>
+            <div class="slide-body">
+                <div class="db-sim-container animate-fade-in" id="dbContainer">
+                    
+                    <!-- Table 1: Product -->
+                    <div class="db-table" data-table="product" onmouseover="highlightRelations('product')" onmouseout="clearHighlights()">
+                        <div class="db-table-header"><span>Product (Sản phẩm)</span><i class="fa-solid fa-box"></i></div>
+                        <div class="db-table-body">
+                            <div class="db-field"><span class="pk">id (PK)</span><span>INT</span></div>
+                            <div class="db-field"><span>name</span><span>VARCHAR</span></div>
+                            <div class="db-field"><span class="fk">category_id (FK)</span><span>INT</span></div>
+                            <div class="db-field"><span>description</span><span>TEXT</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Table 2: Product Variant -->
+                    <div class="db-table" data-table="variant" onmouseover="highlightRelations('variant')" onmouseout="clearHighlights()">
+                        <div class="db-table-header"><span>ProductVariant (Biến thể)</span><i class="fa-solid fa-tags"></i></div>
+                        <div class="db-table-body">
+                            <div class="db-field"><span class="pk">id (PK)</span><span>INT</span></div>
+                            <div class="db-field"><span class="fk">product_id (FK)</span><span>INT</span></div>
+                            <div class="db-field"><span>color_id</span><span>INT</span></div>
+                            <div class="db-field"><span>size_id</span><span>INT</span></div>
+                            <div class="db-field"><span>price</span><span>DECIMAL</span></div>
+                            <div class="db-field"><span>stock (Tồn kho)</span><span>INT</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Table 3: Cart Detail -->
+                    <div class="db-table" data-table="cartitem" onmouseover="highlightRelations('cartitem')" onmouseout="clearHighlights()">
+                        <div class="db-table-header"><span>CartDetail (Chi tiết giỏ)</span><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div class="db-table-body">
+                            <div class="db-field"><span class="pk">id (PK)</span><span>BIGINT</span></div>
+                            <div class="db-field"><span class="fk">cart_id (FK)</span><span>BIGINT</span></div>
+                            <div class="db-field"><span class="fk">variant_id (FK)</span><span>INT</span></div>
+                            <div class="db-field"><span>quantity</span><span>INT</span></div>
+                            <div class="db-field"><span>price</span><span>DECIMAL</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Table 4: Customer -->
+                    <div class="db-table" data-table="customer" style="grid-column: 1;" onmouseover="highlightRelations('customer')" onmouseout="clearHighlights()">
+                        <div class="db-table-header"><span>Customer (Khách hàng)</span><i class="fa-solid fa-user"></i></div>
+                        <div class="db-table-body">
+                            <div class="db-field"><span class="pk">id (PK)</span><span>INT</span></div>
+                            <div class="db-field"><span>email (Tên đăng nhập)</span><span>VARCHAR</span></div>
+                            <div class="db-field"><span>password_hash</span><span>VARCHAR</span></div>
+                            <div class="db-field"><span>fullName</span><span>VARCHAR</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Table 5: Order -->
+                    <div class="db-table" data-table="order" onmouseover="highlightRelations('order')" onmouseout="clearHighlights()">
+                        <div class="db-table-header"><span>Order (Đơn hàng)</span><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                        <div class="db-table-body">
+                            <div class="db-field"><span class="pk">id (PK)</span><span>INT</span></div>
+                            <div class="db-field"><span class="fk">customer_id (FK)</span><span>INT</span></div>
+                            <div class="db-field"><span>fullName</span><span>VARCHAR</span></div>
+                            <div class="db-field"><span>phone</span><span>VARCHAR</span></div>
+                            <div class="db-field"><span>total_price</span><span>DECIMAL</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Table 6: Order Item -->
+                    <div class="db-table" data-table="orderitem" onmouseover="highlightRelations('orderitem')" onmouseout="clearHighlights()">
+                        <div class="db-table-header"><span>OrderItem (Chi tiết đơn)</span><i class="fa-solid fa-receipt"></i></div>
+                        <div class="db-table-body">
+                            <div class="db-field"><span class="pk">id (PK)</span><span>INT</span></div>
+                            <div class="db-field"><span class="fk">order_id (FK)</span><span>INT</span></div>
+                            <div class="db-field"><span class="fk">variant_id (FK)</span><span>INT</span></div>
+                            <div class="db-field"><span>quantity</span><span>INT</span></div>
+                            <div class="db-field"><span>price</span><span>DECIMAL</span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: PHÂN ĐOẠN NGHIỆP VỤ HỆ THỐNG -->
+        <div class="slide">
+            <div class="slide-body" style="justify-content: center; align-items: center; height: 100%; flex-direction: column;">
+                <div class="animate-fade-in" style="text-align: center; max-width: 800px;">
+                    <div style="font-size: 56px; color: var(--color-purple); margin-bottom: 25px; filter: drop-shadow(0 0 15px rgba(155, 89, 182, 0.4));">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h2 style="font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--color-secondary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Phần tiếp theo</h2>
+                    <h1 style="font-family: var(--font-heading); font-size: 56px; font-weight: 800; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 20px 0; text-shadow: 0 0 30px rgba(0, 242, 254, 0.2);">
+                        Nghiệp vụ hệ thống
+                    </h1>
+                    <p style="font-size: 18px; color: var(--text-muted); line-height: 1.6; max-width: 600px; margin: 0 auto;">
+                        Phân tích sâu cơ chế đồng bộ giỏ hàng, quy trình kiểm soát tồn kho chặt chẽ, luồng đặt hàng và trừ kho tự động được quản lý bởi Transactional.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: GIỎ HÀNG & TỒN KHO -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-shopping-cart" style="color: var(--color-primary);"></i><span>Quản lý giỏ hàng và Kiểm kho</span></div>
+                <div class="slide-subtitle">Phần IV: Giỏ hàng & Kiểm kho</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2">
+                    <div class="animate-fade-in">
+                        <ul class="custom-bullets">
+                            <li><i class="fa-solid fa-circle-check"></i> Giỏ hàng của từng khách hàng được liên kết và lưu <strong>đồng bộ trực tiếp trong CSDL MySQL</strong> (Bảng `carts` và `cart_items`).</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Kiểm soát Tồn kho (Stock Checking)</strong>: Hệ thống tự động so khớp số lượng sản phẩm được thêm vào với số lượng thực có trong `product_variants.stock`.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Nếu vượt quá giới hạn, hệ thống sẽ quăng ngoại lệ ngăn không cho thêm và phản hồi lỗi trực quan về giao diện HTML.</li>
+                        </ul>
+                    </div>
+                    <div class="card animate-fade-in delay-1" style="border-color: rgba(0, 242, 254, 0.3);">
+                        <h3 class="card-title"><i class="fa-solid fa-triangle-exclamation mr-2" style="color: var(--color-primary);"></i> Chặn lỗi nghiệp vụ giỏ hàng</h3>
+                        <p class="card-desc">Ngăn chặn lỗi đặt hàng khống ngay tại tầng Service: mọi yêu cầu thêm/sửa số lượng đều được đối chiếu với tồn kho thực tế trước khi ghi vào CSDL.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: ĐẶT HÀNG & TRỪ KHO -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-receipt" style="color: var(--color-green);"></i><span>Đặt hàng và Trừ kho tự động</span></div>
+                <div class="slide-subtitle">Phần V: Đặt hàng & Trừ kho</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-2">
+                    <div class="card animate-fade-in" style="background: rgba(46, 204, 113, 0.05); border-color: rgba(46, 204, 113, 0.2);">
+                        <h3 class="card-title" style="color: var(--color-green);"><i class="fa-solid fa-credit-card mr-2"></i> Tiến trình thanh toán</h3>
+                        <p class="card-desc">Khách hàng kiểm tra giỏ -> Điền thông tin giao nhận hàng -> Bấm Đặt hàng.</p>
+                        <p class="card-desc" style="margin-top: 10px;">Form được bảo mật tuyệt đối chống giả mạo bằng cơ chế token bảo mật <strong>CSRF</strong> được Spring Security xác thực.</p>
+                    </div>
+                    <div class="animate-fade-in delay-1">
+                        <ul class="custom-bullets">
+                            <li><i class="fa-solid fa-arrow-right"></i> <strong>Trừ kho tự động</strong>: Ngay khi thanh toán thành công, số lượng hàng sẽ tự động bị trừ đi ở bảng `product_variants`.</li>
+                            <li><i class="fa-solid fa-arrow-right"></i> <strong>Đồng bộ giỏ hàng</strong>: Giải phóng và dọn sạch giỏ hàng của khách hàng, sẵn sàng cho phiên mua sắm tiếp theo.</li>
+                            <li><i class="fa-solid fa-arrow-right"></i> <strong>Ranh giới giao dịch (Transactional)</strong>: Toàn bộ luồng đặt hàng được đặt trong block `@Transactional` giúp khôi phục dữ liệu (Rollback) hoàn toàn nếu xảy ra lỗi bất ngờ.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: KIỂM THỬ TỰ ĐỘNG -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-vial" style="color: var(--color-purple);"></i><span>Quy trình kiểm thử tự động</span></div>
+                <div class="slide-subtitle">Phần VI: Kiểm thử tự động</div>
+            </div>
+            <div class="slide-body" style="flex-direction: column; align-items: stretch;">
+                <div class="grid-2 animate-fade-in">
+                    <div>
+                        <ul class="custom-bullets" style="gap: 20px;">
+                            <li><i class="fa-solid fa-check"></i> Sử dụng công nghệ <strong>JUnit 5</strong> kết hợp thư viện Mock <strong>Mockito</strong> để chạy kiểm thử độc lập nhanh chóng.</li>
+                            <li><i class="fa-solid fa-check"></i> Trình kiểm thử chạy hoàn toàn trong bộ nhớ cache mà không cần kết nối cơ sở dữ liệu thật, giúp tăng tốc quy trình kiểm tra chất lượng phần mềm.</li>
+                            <li><i class="fa-solid fa-check"></i> Kịch bản kiểm thử: Đăng ký trùng email, thêm giỏ hàng quá giới hạn kho, kiểm thử phân quyền bảo mật.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Code Preview Box -->
+                    <div class="code-preview">
+                        <span class="code-annotation">@ExtendWith</span>(MockitoExtension.class)<br>
+                        <span class="code-keyword">class</span> <span style="color: var(--color-primary)">ApplicationTests</span> {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-annotation">@Test</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">void</span> <span style="color: var(--color-secondary)">testAddToCartExceedsStock</span>() {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Giả lập tồn kho = 5, nhưng thêm 10 vào giỏ hàng</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assertThrows(RuntimeException.class, () -> {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cartService.addToCart(request);<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: DEMO -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-desktop" style="color: var(--color-primary);"></i><span>Demo</span></div>
+            </div>
+            <div class="slide-body">
+                <div class="animate-fade-in" style="text-align: center; margin: auto;">
+                    <h1 style="font-family: var(--font-heading); font-size: 110px; font-weight: 900; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; letter-spacing: 5px; margin: 0; filter: drop-shadow(0 0 30px rgba(0, 242, 254, 0.35));">
+                        Demo
+                    </h1>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: HƯỚNG PHÁT TRIỂN -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title"><i class="fa-solid fa-compass" style="color: var(--color-primary);"></i><span>Hướng phát triển tương lai</span></div>
+                <div class="slide-subtitle">Tổng kết</div>
+            </div>
+            <div class="slide-body">
+                <div class="grid-3 animate-fade-in">
+                    <div class="card" style="border-color: rgba(79, 172, 254, 0.2); padding: 25px;">
+                        <div class="card-header-icon"><i class="fa-solid fa-credit-card" style="color: var(--color-primary);"></i></div>
+                        <h3 class="card-title">Thanh toán trực tuyến</h3>
+                        <p class="card-desc">Tích hợp cổng thanh toán trực tuyến phổ biến tại Việt Nam (như VNPAY, Momo, ZaloPay) để tự động hóa luồng giao dịch tài chính.</p>
+                    </div>
+                    <div class="card" style="border-color: rgba(155, 89, 182, 0.2); padding: 25px;">
+                        <div class="card-header-icon"><i class="fa-solid fa-chart-line" style="color: var(--color-purple);"></i></div>
+                        <h3 class="card-title">Bảng thống kê quản trị</h3>
+                        <p class="card-desc">Xây dựng trang quản trị (Admin Dashboard) cho nhân viên để theo dõi doanh thu bằng biểu đồ trực quan, quản lý kho hàng và đơn hàng.</p>
+                    </div>
+                    <div class="card" style="border-color: rgba(46, 204, 113, 0.2); padding: 25px;">
+                        <div class="card-header-icon"><i class="fa-solid fa-envelope-open-text" style="color: var(--color-green);"></i></div>
+                        <h3 class="card-title">Thông báo tự động</h3>
+                        <p class="card-desc">Tích hợp gửi email tự động xác nhận đơn hàng khi khách đặt hàng thành công, và gửi mã OTP khi đăng ký tài khoản.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: LỜI CẢM ƠN -->
+        <div class="slide title-slide">
+            <h1 class="animate-fade-in" style="font-size: 56px;">Xin chân thành cảm ơn</h1>
+            <h2 class="animate-fade-in delay-1" style="margin-top: 25px; color: var(--text-main); font-size: 24px; font-weight: 600; max-width: 800px; line-height: 1.6; margin-left: auto; margin-right: auto;">
+                Thầy đã lắng nghe phần trình bày của em
+            </h2>
+            <h3 class="animate-fade-in delay-2" style="margin-top: 15px; color: var(--text-muted); font-size: 18px; font-weight: 400;">
+                Em rất mong nhận được những ý kiến và đóng góp
+            </h3>
+            <div class="animate-fade-in delay-3" style="margin-top: 40px; font-size: 16px; color: var(--color-primary); letter-spacing: 1px; font-weight: 600;">
+                <i class="fa-solid fa-user-graduate"></i> Sinh viên: Lê Thành Tài - MSSV: 501250471
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <!-- --- JAVASCRIPT SLIDESHOW LOGIC --- -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const progressBar = document.getElementById('progressBar');
+        const totalSlides = slides.length;
+
+        function updateSlides() {
+            // Update slides active state
+            slides.forEach((slide, idx) => {
+                if (idx === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update menu selection
+            menuItems.forEach((item) => {
+                const slideIdx = parseInt(item.getAttribute('data-slide-index'));
+                if (slideIdx === currentSlide) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Update progress bar
+            const percentage = (currentSlide / (totalSlides - 1)) * 100;
+            progressBar.style.width = `${percentage}%`;
+
+            // Update slide counter
+            const slideCounter = document.getElementById('slideCounter');
+            if (slideCounter) {
+                slideCounter.innerText = `${currentSlide + 1} / ${totalSlides}`;
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            updateSlides();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // Initialize progress bar width on load
+        updateSlides();
+
+
+        /* --- MVC INTERACTIVE SIMULATOR LOGIC --- */
+        const mvcStepData = [
+            {
+                node: 'user',
+                title: 'Khởi tạo Request từ Client (User)',
+                text: 'Người dùng thực hiện hành động trên giao diện (ví dụ: nhấn nút "Thêm vào giỏ hàng" hoặc "Đặt Hàng"). Request được gửi lên Server.',
+                color: 'cyan',
+                lineId: 'line-1'
+            },
+            {
+                node: 'view',
+                title: 'Tương tác qua Giao diện (Thymeleaf View)',
+                text: 'Trang HTML động được render bằng công nghệ Thymeleaf từ phía Server side. Nhận dữ liệu tương tác từ người dùng và đóng gói gửi đi.',
+                color: 'blue',
+                lineId: 'line-2'
+            },
+            {
+                node: 'controller',
+                title: 'Điều phối yêu cầu (Controller Layer)',
+                text: 'Yêu cầu được tiếp nhận tại Controllers (ví dụ: AuthController, CartPageController). Controller thực hiện phân tích tham số và điều hướng gọi Service tương ứng.',
+                color: 'purple',
+                lineId: 'line-3'
+            },
+            {
+                node: 'service',
+                title: 'Xử lý Nghiệp vụ logic (Service Layer)',
+                text: 'Đây là bộ não của ứng dụng (ví dụ: CartService, OrderService). Thực hiện kiểm tra tồn kho (stock validation), tính toán tổng tiền đơn hàng và bảo toàn dữ liệu bằng @Transactional.',
+                color: 'green',
+                lineId: 'line-4'
+            },
+            {
+                node: 'repo',
+                title: 'Tầng truy cập dữ liệu (Repository Layer)',
+                text: 'Spring Data JPA Repository (ví dụ: OrderRepository, ProductVariantRepository) chuyển đổi các phương thức Java thành các lệnh truy vấn CSDL tương ứng.',
+                color: 'yellow',
+                lineId: 'line-5'
+            },
+            {
+                node: 'db',
+                title: 'Lưu trữ & Phản hồi (MySQL Database)',
+                text: 'CSDL MySQL tiếp nhận truy vấn, lưu trữ thông tin đơn hàng mới, cập nhật trừ đi số tồn kho của biến thể sản phẩm, và trả kết quả về cho Repository để cập nhật View.',
+                color: 'cyan',
+                lineId: null
+            }
+        ];
+
+        function clearMvcActiveStates() {
+            document.querySelectorAll('.mvc-node').forEach(node => {
+                node.className = 'mvc-node';
+            });
+            document.querySelectorAll('.mvc-line').forEach(line => {
+                line.className = 'mvc-line';
+            });
+        }
+
+        function setMvcPanelContent(step) {
+            const panelTitle = document.getElementById('panelTitle');
+            const panelText = document.getElementById('panelText');
+            
+            panelTitle.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${step.title}`;
+            panelText.innerText = step.text;
+            panelTitle.style.color = `var(--color-${step.color === 'cyan' ? 'primary' : step.color === 'blue' ? 'secondary' : step.color})`;
+        }
+
+        let mvcSimStep = 0;
+
+        function resetMvcSim() {
+            mvcSimStep = 0;
+            clearMvcActiveStates();
+            const panelTitle = document.getElementById('panelTitle');
+            const panelText = document.getElementById('panelText');
+            const simBtn = document.getElementById('mvcSimBtn');
+            
+            panelTitle.innerHTML = `<i class="fa-solid fa-info-circle"></i> Trực quan hóa mô hình MVC`;
+            panelText.innerText = 'Nhấn nút "Bắt đầu mô phỏng" bên dưới để xem đường đi của một request thực tế từ Client qua các tầng xử lý của Spring Boot và cập nhật cơ sở dữ liệu MySQL.';
+            panelTitle.style.color = 'var(--text-main)';
+            
+            simBtn.innerHTML = `<i class="fa-solid fa-play"></i> Bắt đầu mô phỏng`;
+            simBtn.style.background = 'var(--gradient-accent)';
+        }
+
+        function nextMvcStep() {
+            const simBtn = document.getElementById('mvcSimBtn');
+            if (mvcSimStep === 13) {
+                resetMvcSim();
+                return;
+            }
+
+            mvcSimStep++;
+            clearMvcActiveStates();
+
+            // Forward steps (1 to 6)
+            if (mvcSimStep >= 1 && mvcSimStep <= 6) {
+                const stepIndex = mvcSimStep - 1;
+                const currentStep = mvcStepData[stepIndex];
+
+                // Highlight active node
+                const nodeEl = document.getElementById(`node-${currentStep.node}`);
+                const colorMap = {
+                    cyan: 'active-cyan',
+                    blue: 'active-blue',
+                    purple: 'active-purple',
+                    green: 'active-green',
+                    yellow: 'active-yellow'
+                };
+                nodeEl.classList.add(colorMap[currentStep.color]);
+
+                // Show explanations
+                setMvcPanelContent(currentStep);
+
+                // Pulse line forward
+                if (currentStep.lineId) {
+                    const lineEl = document.getElementById(currentStep.lineId);
+                    lineEl.classList.add('active-pulse-forward');
+                }
+
+                simBtn.innerHTML = `<i class="fa-solid fa-forward"></i> Bước tiếp theo (${mvcSimStep}/12)`;
+            }
+            // Backward steps (7 to 12)
+            else if (mvcSimStep >= 7 && mvcSimStep <= 12) {
+                const stepIndex = 12 - mvcSimStep; // 12-7=5, 12-8=4, etc.
+                const currentStep = mvcStepData[stepIndex];
+
+                // Highlight node
+                const nodeEl = document.getElementById(`node-${currentStep.node}`);
+                nodeEl.classList.add('active-blue');
+
+                // Update text
+                const returnTitles = {
+                    db: 'MySQL DB phản hồi kết quả',
+                    repo: 'Repository trả về đối tượng Java',
+                    service: 'Service hoàn tất tiến trình xử lý',
+                    controller: 'Controller nhận đối tượng kết quả',
+                    view: 'View biên dịch HTML với dữ liệu mới',
+                    user: 'Giao diện phản hồi thông báo Đặt hàng thành công!'
+                };
+
+                const returnTexts = {
+                    db: 'Cơ sở dữ liệu lưu trữ thành công các bảng Order và trừ tồn kho, gửi tín hiệu xác nhận về.',
+                    repo: 'Repository map dữ liệu phản hồi từ MySQL thành các Entity Java tương ứng.',
+                    service: 'Service nhận xác nhận giao dịch thành công, đóng gói dữ liệu phản hồi trả về cho Controller.',
+                    controller: 'Controller nhận dữ liệu thành công từ Service, đưa vào Model attribute và gọi View tương ứng.',
+                    view: 'Thymeleaf nhận Model chứa thông tin, render động mã HTML giỏ hàng trống và thông báo thành công.',
+                    user: 'Khách hàng nhận được thông báo đặt hàng thành công trên màn hình trình duyệt.'
+                };
+
+                const panelTitle = document.getElementById('panelTitle');
+                const panelText = document.getElementById('panelText');
+                panelTitle.innerHTML = `<i class="fa-solid fa-rotate-left"></i> [Phản Hồi] ${returnTitles[currentStep.node]}`;
+                panelText.innerText = returnTexts[currentStep.node];
+                panelTitle.style.color = 'var(--color-secondary)';
+
+                // Pulse line backward
+                if (stepIndex > 0) {
+                    const lineEl = document.getElementById(`line-${stepIndex}`);
+                    lineEl.classList.add('active-pulse-backward');
+                }
+
+                simBtn.innerHTML = `<i class="fa-solid fa-forward"></i> Bước tiếp theo (${mvcSimStep}/12)`;
+            }
+            // Done state (13)
+            else if (mvcSimStep === 13) {
+                clearMvcActiveStates();
+                const panelTitle = document.getElementById('panelTitle');
+                const panelText = document.getElementById('panelText');
+                panelTitle.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--color-green);"></i> Mô phỏng hoàn tất!`;
+                panelText.innerText = 'Luồng dữ liệu đã quay ngược trở lại và hiển thị kết quả thành công cho người dùng trên màn hình giao diện.';
+                panelTitle.style.color = 'var(--color-green)';
+
+                simBtn.innerHTML = `<i class="fa-solid fa-rotate"></i> Reset mô phỏng`;
+                simBtn.style.background = 'var(--color-green)';
+            }
+        }
+
+
+        /* --- INTERACTIVE DB SCHEMA HIGHLIGHTS --- */
+        const relations = {
+            product: ['variant'],
+            variant: ['product', 'cartitem', 'orderitem'],
+            cartitem: ['variant'],
+            customer: ['order'],
+            order: ['customer', 'orderitem'],
+            orderitem: ['order', 'variant']
+        };
+
+        function highlightRelations(tableName) {
+            clearHighlights();
+            
+            // Highlight current table
+            const currentTable = document.querySelector(`.db-table[data-table="${tableName}"]`);
+            if (currentTable) currentTable.classList.add('highlighted');
+
+            // Highlight related tables
+            const related = relations[tableName] || [];
+            related.forEach(relName => {
+                const relTable = document.querySelector(`.db-table[data-table="${relName}"]`);
+                if (relTable) relTable.classList.add('highlighted');
+            });
+        }
+
+        function clearHighlights() {
+            document.querySelectorAll('.db-table').forEach(table => {
+                table.classList.remove('highlighted');
+            });
+        }
+
+    </script>
+</body>
+</html>

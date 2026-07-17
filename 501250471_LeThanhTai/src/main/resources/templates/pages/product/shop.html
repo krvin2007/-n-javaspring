@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/main}">
+
+<body>
+    <th:block layout:fragment="content">
+        <!-- Page Header Start -->
+    <div class="container-fluid bg-secondary mb-5 page-header">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 250px">
+            <h1 class="font-weight-semi-bold text-uppercase mb-3 text-white">Sản Phẩm Công Nghệ</h1>
+            <div class="d-inline-flex">
+                <p class="m-0"><a th:href="@{/}">Trang chủ</a></p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Shop Start -->
+    <div class="container-fluid pt-5">
+        <div class="row px-xl-5">
+            <!-- Shop Sidebar Start -->
+            <div class="col-lg-3 col-md-12">
+                <!-- Price Start -->
+                <div class="border-bottom mb-4 pb-4">
+                    <h5 class="font-weight-semi-bold mb-4 text-white">Lọc theo giá</h5>
+                    <form>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" checked id="price-all">
+                            <label class="custom-control-label" for="price-all">Tất cả</label>
+                            <span class="badge border font-weight-normal">100</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="price-1">
+                            <label class="custom-control-label" for="price-1">Dưới 5 triệu</label>
+                            <span class="badge border font-weight-normal">25</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="price-2">
+                            <label class="custom-control-label" for="price-2">5 - 15 triệu</label>
+                            <span class="badge border font-weight-normal">40</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="price-3">
+                            <label class="custom-control-label" for="price-3">15 - 30 triệu</label>
+                            <span class="badge border font-weight-normal">20</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between">
+                            <input type="checkbox" class="custom-control-input" id="price-4">
+                            <label class="custom-control-label" for="price-4">Trên 30 triệu</label>
+                            <span class="badge border font-weight-normal">15</span>
+                        </div>
+                    </form>
+                </div>
+                <!-- Price End -->
+                
+                <!-- Color Start -->
+                <div class="border-bottom mb-4 pb-4">
+                    <h5 class="font-weight-semi-bold mb-4 text-white">Lọc theo màu sắc</h5>
+                    <form>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" checked id="color-all">
+                            <label class="custom-control-label" for="color-all">Tất cả màu</label>
+                            <span class="badge border font-weight-normal">100</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="color-1">
+                            <label class="custom-control-label" for="color-1">Titan Tự Nhiên</label>
+                            <span class="badge border font-weight-normal">15</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="color-2">
+                            <label class="custom-control-label" for="color-2">Space Gray</label>
+                            <span class="badge border font-weight-normal">25</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="color-3">
+                            <label class="custom-control-label" for="color-3">Silver</label>
+                            <span class="badge border font-weight-normal">20</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between">
+                            <input type="checkbox" class="custom-control-input" id="color-4">
+                            <label class="custom-control-label" for="color-4">Midnight Black</label>
+                            <span class="badge border font-weight-normal">40</span>
+                        </div>
+                    </form>
+                </div>
+                <!-- Color End -->
+
+                <!-- Size Start -->
+                <div class="mb-5">
+                    <h5 class="font-weight-semi-bold mb-4 text-white">Lọc theo cấu hình</h5>
+                    <form>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" checked id="size-all">
+                            <label class="custom-control-label" for="size-all">Tất cả phiên bản</label>
+                            <span class="badge border font-weight-normal">100</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="size-1">
+                            <label class="custom-control-label" for="size-1">128GB</label>
+                            <span class="badge border font-weight-normal">30</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="size-2">
+                            <label class="custom-control-label" for="size-2">256GB</label>
+                            <span class="badge border font-weight-normal">45</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between mb-3">
+                            <input type="checkbox" class="custom-control-input" id="size-3">
+                            <label class="custom-control-label" for="size-3">512GB</label>
+                            <span class="badge border font-weight-normal">15</span>
+                        </div>
+                        <div class="custom-control custom-checkbox d-flex align-items-center justify-content-between">
+                            <input type="checkbox" class="custom-control-input" id="size-4">
+                            <label class="custom-control-label" for="size-4">16GB / 512GB SSD</label>
+                            <span class="badge border font-weight-normal">10</span>
+                        </div>
+                    </form>
+                </div>
+                <!-- Size End -->
+            </div>
+            <!-- Shop Sidebar End -->
+
+
+            <!-- Shop Product Start -->
+            <div class="col-lg-9 col-md-12">
+                <div class="row pb-3">
+                    <div class="col-12 pb-1">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <form th:action="@{${slug == 'search' ? '/search' : '/danh-muc/' + slug}}" method="get">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" name="search" th:value="${search}" placeholder="Tìm theo tên sản phẩm...">
+                                    <input type="hidden" name="sort" th:value="${sort}" th:if="${sort != null}">
+                                    <div class="input-group-append">
+                                        <button type="submit" class="input-group-text bg-transparent text-primary border-0" style="cursor: pointer;">
+                                            <i class="fa fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="dropdown ml-4">
+                                <button class="btn border dropdown-toggle text-white" type="button" id="triggerId" data-toggle="dropdown" aria-haspopup="true"
+                                        aria-expanded="false" th:text="${sort == 'low-to-high'} ? 'Giá: Thấp đến Cao' : (${sort == 'high-to-low'} ? 'Giá: Cao đến Thấp' : 'Sắp xếp theo')">
+                                            Sắp xếp theo
+                                        </button>
+                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="triggerId">
+                                    <a class="dropdown-item" th:href="@{${slug == 'search' ? '/search' : '/danh-muc/' + slug}(page=1, search=${search}, sort='low-to-high')}">Giá: Thấp đến Cao</a>
+                                    <a class="dropdown-item" th:href="@{${slug == 'search' ? '/search' : '/danh-muc/' + slug}(page=1, search=${search}, sort='high-to-low')}">Giá: Cao đến Thấp</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div th:each="i : ${products}" class="col-lg-4 col-md-6 col-sm-12 pb-1">
+                        <div class="card product-item border-0 mb-4">
+                            <div class="card-header product-img position-relative overflow-hidden bg-transparent border p-0" style="border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;">
+                                <img class="img-fluid w-100" style="height: 220px; object-fit: contain; padding: 15px;" th:src="@{${#strings.startsWith(i.image, '/') ? i.image : '/' + i.image}}" alt="">
+                            </div>
+                            <div class="card-body text-center p-0 pt-4 pb-3">
+                                <h6 class="text-truncate px-3 mb-3 text-white" th:text="${i.name}">Tên sản phẩm</h6>
+                                <div class="d-flex justify-content-center">
+                                    <h6 class="text-primary font-weight-bold" th:text="${#numbers.formatDecimal(i.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">30.000.000 đ</h6>
+                                    <h6 class="text-muted ml-2"><del th:text="${#numbers.formatDecimal((i.price * 1.15), 0, 'COMMA', 0, 'POINT')} + ' đ'">34.500.000 đ</del></h6>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between bg-light border-0">
+                                <a th:href="@{'/danh-muc/' + ${i.categoryUrl} + '/'+ ${i.id}}" class="btn btn-sm text-dark p-0"><i class="fas fa-eye text-primary mr-1"></i>Chi tiết</a>
+                                <form th:action="@{/gio-hang/them}" method="post" class="d-inline">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <input type="hidden" name="variantId" th:value="${i.id}">
+                                    <input type="hidden" name="quantity" value="1">
+                                    <button type="submit" class="btn btn-sm text-dark p-0 border-0 bg-transparent">
+                                        <i class="fas fa-shopping-cart text-primary mr-1"></i>Thêm giỏ hàng
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 pb-1" th:if="${totalPages > 1}">
+                        <nav aria-label="Page navigation">
+                          <ul class="pagination justify-content-center mb-3">
+                            <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                              <a class="page-link" th:href="@{${slug == 'search' ? '/search' : '/danh-muc/' + slug}(page=${currentPage - 1}, search=${search}, sort=${sort})}" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                              </a>
+                            </li>
+                            <li class="page-item" th:each="pageNum : ${#numbers.sequence(1, totalPages)}" th:classappend="${pageNum == currentPage} ? 'active'">
+                              <a class="page-link" th:href="@{${slug == 'search' ? '/search' : '/danh-muc/' + slug}(page=${pageNum}, search=${search}, sort=${sort})}" th:text="${pageNum}">1</a>
+                            </li>
+                            <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                              <a class="page-link" th:href="@{${slug == 'search' ? '/search' : '/danh-muc/' + slug}(page=${currentPage + 1}, search=${search}, sort=${sort})}" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                              </a>
+                            </li>
+                          </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <!-- Shop Product End -->
+        </div>
+    </div>
+    <!-- Shop End -->
+    </th:block>
+</body>
+
+</html>

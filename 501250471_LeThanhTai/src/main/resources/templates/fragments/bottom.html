@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <th:block th:fragment="bottom">
+        <!-- Footer Start -->
+        <div class="container-fluid bg-secondary text-dark mt-5 pt-5 site-footer">
+            <div class="row px-xl-5 pt-5">
+                <div class="col-lg-4 col-md-12 mb-5 pr-3 pr-xl-5">
+                    <a th:href="@{/}" class="text-decoration-none">
+                        <h1 class="mb-4 display-5 font-weight-semi-bold">
+                            <span class="text-primary font-weight-bold border border-white px-3 mr-1">N</span>ovaTech
+                        </h1>
+                    </a>
+                    <p>Hệ thống bán lẻ thiết bị công nghệ, điện thoại, laptop và phụ kiện thông minh chính hãng uy tín hàng đầu Việt Nam. Cam kết bảo hành chính hãng và giá tốt nhất.</p>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt text-primary mr-3"></i>Cao Đẳng Công Nghệ Thông Tin TP.HCM 12 D. Trịnh Đình Thảo, Tân Phú, Hồ Chí Minh 700000, Việt Nam</p>
+                    <p class="mb-2"><i class="fa fa-envelope text-primary mr-3"></i>501250471@stu.itc.edu.vn</p>
+                    <p class="mb-0"><i class="fa fa-phone-alt text-primary mr-3"></i>0397062429</p>
+                </div>
+                <div class="col-lg-8 col-md-12">
+                    <div class="row">
+                        <div class="col-md-4 mb-5">
+                            <h5 class="font-weight-bold text-dark mb-4">Liên kết nhanh</h5>
+                            <div class="d-flex flex-column justify-content-start">
+                                <a class="text-dark mb-2" th:href="@{/}"><i class="fa fa-angle-right mr-2"></i>Trang chủ</a>
+                                <a class="text-dark mb-2" th:href="@{/danh-muc/dien-thoai}"><i class="fa fa-angle-right mr-2"></i>Điện thoại</a>
+                                <a class="text-dark mb-2" th:href="@{/danh-muc/laptop}"><i class="fa fa-angle-right mr-2"></i>Laptop</a>
+                                <a class="text-dark mb-2" th:href="@{/gio-hang}"><i class="fa fa-angle-right mr-2"></i>Giỏ hàng</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-5">
+                            <h5 class="font-weight-bold text-dark mb-4">Chính sách</h5>
+                            <div class="d-flex flex-column justify-content-start">
+                                <a class="text-dark mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Chính sách bảo hành</a>
+                                <a class="text-dark mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Chính sách đổi trả</a>
+                                <a class="text-dark mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Phương thức thanh toán</a>
+                                <a class="text-dark mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Vận chuyển & Giao nhận</a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-5">
+                            <h5 class="font-weight-bold text-dark mb-4">Bản tin công nghệ</h5>
+                            <form action="">
+                                <div class="form-group">
+                                    <input type="text" class="form-control border-0 py-4" placeholder="Tên của bạn" required="required" />
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-control border-0 py-4" placeholder="Email nhận ưu đãi" required="required" />
+                                </div>
+                                <div>
+                                    <button class="btn btn-primary btn-block border-0 py-3" type="submit">Đăng ký ngay</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row border-top border-light mx-xl-5 py-4">
+                <div class="col-md-6 px-xl-0">
+                    <p class="mb-md-0 text-center text-md-left text-dark">
+                        &copy; <a class="text-dark font-weight-semi-bold" href="#">NovaTech</a>. Đồ án cuối kỳ - Sinh viên <strong>Lê Thành Tài</strong> (501250471).
+                    </p>
+                </div>
+                <div class="col-md-6 px-xl-0 text-center text-md-right">
+                    <img class="img-fluid" th:src="@{/img/payments.png}" alt="">
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+        <!-- Floating Contact Widget -->
+        <style>
+            .floating-contact-container {
+                position: fixed;
+                bottom: 90px;
+                right: 30px;
+                z-index: 9999;
+                font-family: 'Inter', sans-serif;
+            }
+            .contact-btn {
+                background-color: #0068ff;
+                color: #fff !important;
+                border: none;
+                border-radius: 50px;
+                padding: 12px 24px;
+                font-size: 16px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                box-shadow: 0 4px 15px rgba(0, 104, 255, 0.4);
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-decoration: none !important;
+                outline: none !important;
+            }
+            .contact-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(0, 104, 255, 0.6);
+                background-color: #0052cc;
+            }
+            .contact-popup {
+                position: absolute;
+                bottom: 60px;
+                right: 0;
+                width: 280px;
+                background: #1a1a24;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 16px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                padding: 20px;
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+                animation: slideUpContact 0.3s ease forwards;
+            }
+            @keyframes slideUpContact {
+                from { opacity: 0; transform: translateY(15px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .contact-popup-header {
+                font-size: 15px;
+                font-weight: 700;
+                color: #fff;
+                margin-bottom: 5px;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+                padding-bottom: 8px;
+            }
+            .contact-item {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                text-decoration: none !important;
+                padding: 10px 12px;
+                border-radius: 8px;
+                transition: background 0.2s;
+            }
+            .contact-item:hover {
+                background: rgba(255,255,255,0.05);
+            }
+            .contact-icon-wrapper {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                color: #fff;
+                flex-shrink: 0;
+            }
+            .contact-item-info h6 {
+                margin: 0;
+                font-size: 13px;
+                color: rgba(255,255,255,0.5);
+                font-weight: 500;
+            }
+            .contact-item-info p {
+                margin: 2px 0 0 0;
+                font-size: 15px;
+                font-weight: 700;
+                color: #fff;
+            }
+        </style>
+
+        <div class="floating-contact-container">
+            <!-- Contact Card Popup -->
+            <div class="contact-popup" id="contactPopup">
+                <div class="contact-popup-header">
+                    <i class="fas fa-headset mr-2 text-primary"></i>Hỗ trợ trực tuyến
+                </div>
+                <!-- Hotline Item -->
+                <a href="tel:0397062429" class="contact-item">
+                    <div class="contact-icon-wrapper" style="background-color: #28a745;">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-item-info">
+                        <h6>Hotline gọi ngay</h6>
+                        <p>0397.062.429</p>
+                    </div>
+                </a>
+                <!-- Zalo Item -->
+                <a href="https://zalo.me/0397062429" target="_blank" class="contact-item">
+                    <div class="contact-icon-wrapper" style="background-color: #0068ff;">
+                        <span style="font-weight: 900; font-size: 16px; font-family: sans-serif;">Z</span>
+                    </div>
+                    <div class="contact-item-info">
+                        <h6>Chat Zalo nhanh</h6>
+                        <p>0397.062.429</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Contact Button -->
+            <button class="contact-btn" id="contactToggleBtn" onclick="toggleContactPopup(event)">
+                <span>Liên hệ</span>
+                <i class="fas fa-headset"></i>
+            </button>
+        </div>
+
+        <script>
+            function toggleContactPopup(event) {
+                event.stopPropagation();
+                var popup = document.getElementById('contactPopup');
+                if (popup.style.display === 'flex') {
+                    popup.style.display = 'none';
+                } else {
+                    popup.style.display = 'flex';
+                }
+            }
+            
+            // Close popup when clicking outside
+            document.addEventListener('click', function(event) {
+                var popup = document.getElementById('contactPopup');
+                var btn = document.getElementById('contactToggleBtn');
+                if (popup && popup.style.display === 'flex' && !popup.contains(event.target) && event.target !== btn && !btn.contains(event.target)) {
+                    popup.style.display = 'none';
+                }
+            });
+        </script>
+    </th:block>
+</body>
+
+</html>
